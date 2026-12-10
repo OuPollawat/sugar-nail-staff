@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fbeef2">
+<meta name="theme-color" content="#fff7f9">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sugar Nail">
 <title>Sugar Nail · หลังร้าน</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d9577f'/%3E%3Cpath d='M22 44c0-10 4-24 10-24s10 14 10 24c0 4-4 6-10 6s-10-2-10-6z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Prompt:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#fbf4f1; --paper:#fffdfb; --ink:#3a1d2b; --ink2:#7b5b69; --line:#efdfe3;
@@ -302,6 +302,160 @@ main{max-width:1180px;margin:0 auto;padding:22px 18px calc(110px + var(--safe-b)
 .svcsum b{font:600 16px Prompt,sans-serif}
 .svcsum .warnamt{color:var(--warn)}
 
+/* ================= Sugar theme: cute & professional ================= */
+:root{
+  --bg:#fff7f9; --paper:#ffffff; --ink:#43223a; --ink2:#8b6a7e; --line:#f7dce6;
+  --rose:#ec6d9c; --rose2:#ffd0e0; --rose3:#fff0f5; --lav:#b9a3f5; --lav2:#efe9ff; --mint:#7fd6b8; --mint2:#e4f8f0; --peach:#ffc49b;
+  --gold:#c08a52; --gold2:#fff1e2; --ok:#2e9a71; --ok2:#e3f7ee; --warn:#d9861d; --warn2:#fff2dc; --bad:#d14a6b; --bad2:#ffe5ec; --mute2:#f6eef2;
+  --r:24px; --shadow:0 1px 2px rgba(150,60,100,.06),0 10px 28px -14px rgba(196,74,126,.28);
+}
+html,body{background:var(--bg)}
+body{background-image:
+  radial-gradient(circle at 1px 1px, rgba(236,109,156,.13) 1.2px, transparent 1.6px),
+  radial-gradient(900px 420px at 0% -5%, #ffe1ec 0%, transparent 60%),
+  radial-gradient(800px 420px at 105% 10%, #efe6ff 0%, transparent 60%);
+  background-size:22px 22px, auto, auto; background-attachment:fixed}
+h1,h2,h3,.disp,.tab,.chip,.num,.cname,.time,.who b,.brand,.h3,.panel h4,.money-hero .big,.stat .num,.snav button,.btn,.qb,.fab,.pseg button,.seg button{font-family:Mitr,Prompt,"IBM Plex Sans Thai",sans-serif}
+.heart{color:var(--rose);font-weight:400;display:inline-block;animation:beat 2.4s ease-in-out infinite}
+.heart.sm{font-size:.8em}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.25)}24%{transform:scale(1)}}
+
+/* login */
+#login{background:radial-gradient(700px 380px at 50% 0%,#ffdbe8 0%,transparent 70%),radial-gradient(600px 400px at 90% 100%,#ece4ff 0%,transparent 70%),var(--bg)}
+.lcard{background:rgba(255,255,255,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #fff;border-radius:36px;padding:26px 22px 24px;box-shadow:0 30px 60px -30px rgba(196,74,126,.45)}
+.hero-art{position:relative;width:120px;height:140px;margin:0 auto 8px;animation:bob 3.2s ease-in-out infinite}
+.hero-art svg{width:100%;height:100%;filter:drop-shadow(0 14px 18px rgba(226,85,138,.35))}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+.spk{position:absolute;width:16px;height:16px;color:#ffb3cd;animation:twinkle 2.2s ease-in-out infinite}
+.spk svg{width:100%;height:100%;filter:none}
+.spk.s1{left:-18px;top:18px}.spk.s2{right:-14px;top:4px;width:12px;height:12px;color:var(--lav);animation-delay:-.7s}
+.spk.s3{right:-22px;top:70px;width:20px;height:20px;animation-delay:-1.3s}.spk.s4{left:-8px;top:96px;width:10px;height:10px;color:var(--lav);animation-delay:-1.8s}
+@keyframes twinkle{0%,100%{transform:scale(.5) rotate(0);opacity:.35}50%{transform:scale(1) rotate(45deg);opacity:1}}
+.lcard h1{font-size:30px;font-weight:600}
+.dots i{border-color:var(--rose);width:16px;height:16px}
+.dots i.on{background:linear-gradient(135deg,#ff9dc0,#e2558a);border-color:transparent;transform:scale(1.15)}
+.pad button{border-radius:24px 24px 20px 20px;background:linear-gradient(180deg,#fff, #fff6f9);border:1px solid #fbe3ec;box-shadow:0 6px 16px -10px rgba(196,74,126,.5)}
+.pad button:active{background:linear-gradient(180deg,#ffe6ef,#ffd6e5)}
+.pad .ghost{border:0}
+
+/* header */
+.top{background:rgba(255,247,249,.82);border-bottom:1px solid rgba(247,220,230,.8)}
+.brand .mark{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#ff9dc0,#e2558a 60%,#b98cf0);box-shadow:0 8px 18px -8px rgba(226,85,138,.7)}
+.iconbtn{border-radius:14px;border:1px solid var(--line);box-shadow:none}
+.iconbtn:hover{background:var(--rose3);color:var(--rose)}
+
+/* page title */
+.hello h2{font-weight:600;background:linear-gradient(90deg,#43223a,#a0466f);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* stats — candy cards */
+.stat{border-radius:26px;border:1px solid #fff;overflow:hidden}
+.stat::before{content:"";position:absolute;right:-18px;bottom:-22px;width:86px;height:86px;border-radius:50%;opacity:.55}
+.stat:nth-child(1){background:linear-gradient(135deg,#ff8db5,#e2558a 70%,#c46ee0)}
+.stat:nth-child(1)::before{background:rgba(255,255,255,.22)}
+.stat:nth-child(2){background:linear-gradient(135deg,#fff7e6,#ffe7c4)}.stat:nth-child(2)::before{background:#ffd49a}
+.stat:nth-child(3){background:linear-gradient(135deg,#f4efff,#e4d9ff)}.stat:nth-child(3)::before{background:#cbb8ff}
+.stat:nth-child(4){background:linear-gradient(135deg,#ecfbf5,#cff1e3)}.stat:nth-child(4)::before{background:#9fe3c8}
+.stat .lbl::before{margin-right:4px}
+.stat:nth-child(1) .lbl::before{content:"📅"}.stat:nth-child(2) .lbl::before{content:"⏳"}.stat:nth-child(3) .lbl::before{content:"🌙"}.stat:nth-child(4) .lbl::before{content:"✨"}
+.stat.alert .num{color:#b86a09}
+.stat.rose{background:linear-gradient(135deg,#ff8db5,#e2558a 70%,#c46ee0)}
+
+/* tabs & chips */
+.tabs{background:#fff;border:1px solid var(--line);border-radius:20px}
+.tab{border-radius:15px}
+.tab[aria-selected=true]{background:linear-gradient(135deg,#ff9dc0,#ec6d9c);color:#fff;box-shadow:0 8px 16px -8px rgba(236,109,156,.8)}
+.tab .badge{background:#fff;color:var(--rose)}
+.tab[aria-selected=false] .badge{background:var(--rose);color:#fff}
+.chip{border-radius:999px}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,#ff9dc0,#ec6d9c);border-color:transparent}
+.search{border-radius:18px;border-color:var(--line)}
+
+/* booking cards — nail-tip accent */
+.day{color:#b06a8c}
+.day::before{content:"✿";color:var(--rose)}
+.card{border-left:0;border-radius:26px;position:relative;padding-left:26px;border:1px solid #fff}
+.card::before{content:"";position:absolute;left:10px;top:16px;bottom:16px;width:8px;border-radius:8px 8px 6px 6px;background:var(--line)}
+.card.s-wait::before{background:linear-gradient(180deg,#ffd38a,#f2a03c)}
+.card.s-ok::before{background:linear-gradient(180deg,#ff9dc0,#e2558a)}
+.card.s-done::before{background:linear-gradient(180deg,#a8ead1,#4fbf98)}
+.card.s-cancel::before{background:#e8d3da}
+.card.now{outline:0;box-shadow:0 0 0 2px var(--rose),0 18px 36px -18px rgba(236,109,156,.7)}
+.card.now::after{content:"ถึงคิวถัดไป ✨";position:absolute;top:-10px;right:16px;font:500 12px Mitr,sans-serif;background:var(--rose);color:#fff;padding:3px 10px;border-radius:999px}
+.time{color:#8a3a62}
+.pill{border-radius:999px;padding:3px 11px}
+.p-ok{background:#ffe6ef;color:#c9467a}.p-done{background:var(--mint2);color:var(--ok)}
+.p-src{background:var(--lav2);color:#7a62c9}
+.qb{border-radius:14px}
+.qb.ok{background:linear-gradient(135deg,#ff9dc0,#ec6d9c);color:#fff}
+.qb.done{background:linear-gradient(135deg,#7fd6b8,#3fae88);color:#fff}
+.qb.tel{background:var(--lav2);color:#7a62c9}
+
+/* empty states — sleepy polish bottle */
+.empty{border:2px dashed var(--rose2);border-radius:28px;background:rgba(255,255,255,.7);position:relative}
+.empty:not([style]){padding-top:110px}
+.empty:not([style])::before{content:"";position:absolute;left:50%;top:18px;width:70px;height:84px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 150'%3E%3Crect x='44' y='6' width='32' height='46' rx='9' fill='%237a3d5e'/%3E%3Crect x='38' y='48' width='44' height='14' rx='5' fill='%23f6d9e4'/%3E%3Cpath d='M22 76c0-10 8-16 18-16h40c10 0 18 6 18 16v44c0 14-10 24-24 24H46c-14 0-24-10-24-24z' fill='%23ffb3cd'/%3E%3Cpath d='M42 104q6 5 12 0M66 104q6 5 12 0' stroke='%2343223a' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='40' cy='114' rx='6' ry='3.6' fill='%23ff6f9e' opacity='.5'/%3E%3Cellipse cx='80' cy='114' rx='6' ry='3.6' fill='%23ff6f9e' opacity='.5'/%3E%3Cpath d='M55 116q5 3 10 0' stroke='%2343223a' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ctext x='88' y='40' font-size='18' fill='%23b9a3f5' font-family='sans-serif'%3Ez%3C/text%3E%3Ctext x='100' y='24' font-size='13' fill='%23b9a3f5' font-family='sans-serif'%3Ez%3C/text%3E%3C/svg%3E") center/contain no-repeat;animation:bob 3.4s ease-in-out infinite}
+.empty b{font-family:Mitr,Prompt,sans-serif}
+
+/* money hero — polish drip + sparkles */
+.money-hero{border-radius:32px;background:linear-gradient(135deg,#ff8db5 0%,#e2558a 45%,#9b6be0 110%);box-shadow:0 26px 50px -24px rgba(226,85,138,.75)}
+.money-hero .drip{position:absolute;left:0;right:0;top:0;width:100%;height:34px}
+.money-hero .b1{background:radial-gradient(circle,#fff0f6,transparent 70%)}
+.money-hero .b2{background:radial-gradient(circle,#ffe2a8,transparent 70%)}
+.hspk{position:absolute;color:#fff;opacity:.8;animation:twinkle 2.6s ease-in-out infinite}
+.hspk svg{width:100%;height:100%}
+.hspk.h1{right:28px;top:30px;width:22px;height:22px}.hspk.h2{right:78px;top:64px;width:12px;height:12px;animation-delay:-.9s}.hspk.h3{right:40px;bottom:28px;width:16px;height:16px;animation-delay:-1.6s}
+.kpi{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.22);border-radius:18px}
+.mchip{background:rgba(255,255,255,.2)}
+
+/* payments */
+.bigbtn{border-radius:26px;border:1px solid #fff}
+.bigbtn:hover{box-shadow:0 18px 30px -18px rgba(236,109,156,.6)}
+.ic.rose{background:linear-gradient(135deg,#ffe3ee,#ffd0e0)}.ic.green{background:linear-gradient(135deg,#e4f8f0,#c9f0e1)}
+.up-card{border-radius:22px;border:1px solid #fff}
+.pay{border-radius:22px;border:1px solid #fff}
+.mi{border-radius:16px}
+.mi.cash{background:var(--mint2)}.mi.tr{background:var(--lav2)}.mi.card{background:#fff1e2}
+.drop{border-radius:24px;background:linear-gradient(135deg,#fff0f5,#f5efff);border-color:#f6c3d6}
+.seg{border-radius:20px;background:#fff;border:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:linear-gradient(135deg,#ff9dc0,#ec6d9c);color:#fff}
+.svc-chip{border-radius:16px}
+.svc-chip[aria-pressed=true]{background:linear-gradient(135deg,#fff0f5,#ffe3ee)}
+.quickamt button{background:#fff;border:1px solid var(--rose2)}
+.field input,.field select,.field textarea{border-radius:16px;border-color:var(--line)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(236,109,156,.15);outline:none}
+.btn.primary{background:linear-gradient(135deg,#ff8db5,#e2558a 70%,#b46fe0);box-shadow:0 14px 26px -12px rgba(226,85,138,.8)}
+.btn{border-radius:16px}
+
+/* finance */
+.pseg{background:#fff;border:1px solid var(--line);border-radius:20px}
+.pseg .ink{background:linear-gradient(135deg,#ff9dc0,#ec6d9c);box-shadow:0 8px 16px -8px rgba(236,109,156,.8)}
+.pseg button[aria-pressed=true]{color:#fff}
+.panel{border-radius:28px;border:1px solid #fff}
+.panel h4::before{content:"✿ ";color:var(--rose)}
+.rank .fill{background:linear-gradient(90deg,#ff9dc0,#b9a3f5)}
+.rank .track{background:#f8eef3}
+
+/* nav — floating candy bar */
+.snav{background:rgba(255,255,255,.9);border:1px solid #fbe0ea;box-shadow:0 18px 40px -16px rgba(196,74,126,.55)}
+.snav button{color:var(--ink2)}
+.snav button[aria-current=page]{color:#fff}
+.snav .ink{background:linear-gradient(135deg,#ff9dc0,#ec6d9c 60%,#b98cf0);box-shadow:0 8px 16px -8px rgba(236,109,156,.9)}
+.fab{background:linear-gradient(135deg,#ff8db5,#e2558a 70%,#b46fe0);border-radius:22px}
+.fab::after{content:"💅";margin-left:2px}
+
+/* sheet */
+.sheet{background:linear-gradient(180deg,#fff 0%,#fffafc 100%)}
+.sh-h{position:relative}
+.sh-h::after{content:"";position:absolute;left:20px;right:20px;bottom:-1px;height:3px;border-radius:3px;background:linear-gradient(90deg,#ff9dc0,#b9a3f5,#7fd6b8);opacity:.6}
+.sheet::before{content:"";display:block;width:44px;height:5px;border-radius:5px;background:#f2cfdc;margin:10px auto 0}
+@media(min-width:900px){.sheet::before{display:none}}
+.toast{background:linear-gradient(135deg,#43223a,#7a3d5e);border-radius:18px}
+.bubbles{background:linear-gradient(180deg,#fff6f9,#f7f2ff)}
+.bb.u{background:#d8f5cf}
+.success b{font-family:Mitr,Prompt,sans-serif;color:var(--rose)}
+.success .ring circle,.success .ring path{stroke:var(--rose)}
+@media (prefers-reduced-motion:reduce){.hero-art,.spk,.hspk,.heart,.empty::before{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -309,9 +463,9 @@ main{max-width:1180px;margin:0 auto;padding:22px 18px calc(110px + var(--safe-b)
 <!-- LOGIN -->
 <section id="login" aria-label="เข้าสู่ระบบพนักงาน">
   <div class="lcard">
-    <div class="mark"><svg width="30" height="30" viewBox="0 0 64 64"><path d="M20 46c0-12 5-28 12-28s12 16 12 28c0 5-5 7-12 7s-12-2-12-7z" fill="#fff"/><path d="M27 30c1-4 3-7 5-7" stroke="#d9577f" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
-    <h1>Sugar Nail</h1>
-    <p>ระบบหลังร้านสำหรับพนักงาน · ใส่ PIN</p>
+    <div class="hero-art"><span class="spk s1"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span><span class="spk s2"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span><span class="spk s3"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span><span class="spk s4"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span><svg viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="bt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9dc0"/><stop offset="1" stop-color="#e2558a"/></linearGradient><linearGradient id="cp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a2a45"/><stop offset=".5" stop-color="#8a4a6c"/><stop offset="1" stop-color="#4a2038"/></linearGradient></defs><rect x="44" y="6" width="32" height="46" rx="9" fill="url(#cp)"/><rect x="50" y="10" width="5" height="36" rx="2.5" fill="#fff" opacity=".25"/><rect x="38" y="48" width="44" height="14" rx="5" fill="#f6d9e4"/><path d="M22 76c0-10 8-16 18-16h40c10 0 18 6 18 16v44c0 14-10 24-24 24H46c-14 0-24-10-24-24z" fill="url(#bt)"/><path d="M32 82c0-6 4-10 10-10h4v60c-8-2-14-8-14-16z" fill="#fff" opacity=".28"/><circle cx="48" cy="104" r="4.2" fill="#3a1d2b"/><circle cx="72" cy="104" r="4.2" fill="#3a1d2b"/><circle cx="49.4" cy="102.6" r="1.4" fill="#fff"/><circle cx="73.4" cy="102.6" r="1.4" fill="#fff"/><ellipse cx="40" cy="114" rx="6" ry="3.6" fill="#ff6f9e" opacity=".55"/><ellipse cx="80" cy="114" rx="6" ry="3.6" fill="#ff6f9e" opacity=".55"/><path d="M53 114q7 7 14 0" stroke="#3a1d2b" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+    <h1>Sugar Nail <span class="heart">♡</span></h1>
+    <p>หลังร้านสำหรับทีมงานคนเก่ง ✨ ใส่ PIN เพื่อเริ่มงาน</p>
     <div class="dots" id="dots" aria-hidden="true"></div>
     <div class="lerr" id="lerr" role="alert"></div>
     <div class="pad" id="pad"></div>
@@ -323,7 +477,7 @@ main{max-width:1180px;margin:0 auto;padding:22px 18px calc(110px + var(--safe-b)
 <div id="app" class="hidden">
   <header class="top">
     <div class="topin">
-      <div class="brand"><div class="mark"><svg width="18" height="18" viewBox="0 0 64 64"><path d="M20 46c0-12 5-28 12-28s12 16 12 28c0 5-5 7-12 7s-12-2-12-7z" fill="#fff"/></svg></div><div>Sugar Nail<small>หลังร้าน · คิวลูกค้า</small></div></div>
+      <div class="brand"><div class="mark"><svg width="22" height="22" viewBox="0 0 40 48" aria-hidden="true"><rect x="14" y="1" width="12" height="16" rx="4" fill="#fff"/><rect x="11" y="16" width="18" height="5" rx="2" fill="#ffe3ee"/><path d="M5 30c0-5 4-8 9-8h12c5 0 9 3 9 8v9c0 5-4 8-9 8H14c-5 0-9-3-9-8z" fill="#fff"/><circle cx="16" cy="34" r="1.6" fill="#e2558a"/><circle cx="24" cy="34" r="1.6" fill="#e2558a"/><path d="M17.5 38.5q2.5 2 5 0" stroke="#e2558a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div><div>Sugar Nail <span class="heart sm">♡</span><small>หลังร้าน · ทาเล็บ & เพ้นท์เล็บ</small></div></div>
       <div class="live" id="live"><i></i><span id="liveTxt">กำลังโหลด</span></div>
       <div class="who"><b id="staffName">-</b>กำลังใช้งาน</div>
       <button class="iconbtn" id="btnRefresh" aria-label="รีเฟรช"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
@@ -374,7 +528,7 @@ main{max-width:1180px;margin:0 auto;padding:22px 18px calc(110px + var(--safe-b)
 
   <section id="secPay" class="sec hidden">
     <div class="money-hero">
-      <span class="blob b1"></span><span class="blob b2"></span>
+      <svg class="drip" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h400v10c-14 0-16 22-30 22s-14-14-28-14-12 26-30 26-14-18-30-18-14 10-28 10-16-16-32-16-14 22-32 22-14-14-30-14-16 12-30 12-14-20-30-20-14 14-28 14-14-10-28-10-16 18-30 18S14 10 0 10z" fill="rgba(255,255,255,.18)"/></svg><span class="blob b1"></span><span class="blob b2"></span><span class="hspk h1"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span><span class="hspk h2"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span><span class="hspk h3"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span>
       <div class="lbl" id="payHeroLbl">รับเงินวันนี้</div>
       <div class="big"><span id="payTotal">0</span><small>บาท</small></div>
       <div class="sub" id="paySplit"></div>
@@ -397,7 +551,7 @@ main{max-width:1180px;margin:0 auto;padding:22px 18px calc(110px + var(--safe-b)
       <button data-p="year" aria-pressed="false">ปี</button>
     </div>
     <div class="money-hero">
-      <span class="blob b1"></span><span class="blob b2"></span>
+      <svg class="drip" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h400v10c-14 0-16 22-30 22s-14-14-28-14-12 26-30 26-14-18-30-18-14 10-28 10-16-16-32-16-14 22-32 22-14-14-30-14-16 12-30 12-14-20-30-20-14 14-28 14-14-10-28-10-16 18-30 18S14 10 0 10z" fill="rgba(255,255,255,.18)"/></svg><span class="blob b1"></span><span class="blob b2"></span><span class="hspk h1"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span><span class="hspk h2"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span><span class="hspk h3"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span>
       <div class="lbl" id="finLbl">รายได้วันนี้</div>
       <div class="big"><span id="finTotal">0</span><small>บาท</small></div>
       <div class="sub"><span class="delta" id="finDelta">–</span><span class="mchip" id="finCmp"></span></div>
@@ -1087,7 +1241,7 @@ function openPayForm({booking = null, method = "เงินสด", pick = fals
 
 /* ---------- finance ---------- */
 let fin = null, period = "day", selKey = null;
-const COLORS = {"เงินสด":"#2f8a5b","โอน/พร้อมเพย์":"#4a7bd0","บัตร":"#b98a43"};
+const COLORS = {"เงินสด":"#4fbf98","โอน/พร้อมเพย์":"#9a8cf0","บัตร":"#f2a65e"};
 const ud = s => { const [y,m,d] = s.split("-").map(Number); return new Date(Date.UTC(y, m-1, d)); };
 const fmt = dt => dt.toISOString().slice(0,10);
 const addD = (s, n) => { const d = ud(s); d.setUTCDate(d.getUTCDate() + n); return fmt(d); };
@@ -1164,7 +1318,7 @@ function drawChart(keys, S, replay){
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   const vals = keys.map(k => S[k]?.t || 0), max = niceMax(Math.max(...vals) * 1.08);
   const bw = (W - L - R) / keys.length, gap = Math.min(14, bw * .28), y = v => T + (H - T - B) * (1 - v / max);
-  let h = `<defs><linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3a9c0"/><stop offset="1" stop-color="#f8d3df"/></linearGradient><linearGradient id="gSel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2668f"/><stop offset="1" stop-color="#c94671"/></linearGradient></defs>`;
+  let h = `<defs><linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9bcd3"/><stop offset="1" stop-color="#fbe4ee"/></linearGradient><linearGradient id="gSel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f06f9f"/><stop offset="1" stop-color="#b48cf2"/></linearGradient></defs>`;
   for (let i = 0; i <= 4; i++){ const v = max * i / 4, yy = y(v); h += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="#efdfe3" stroke-dasharray="${i ? "3 4" : "0"}"/><text class="tick" x="${L - 8}" y="${yy + 4}" text-anchor="end">${v >= 1000 ? (v/1000).toLocaleString("th-TH",{maximumFractionDigits:1}) + "k" : v}</text>`; }
   keys.forEach((k, i) => {
     const v = vals[i], x = L + i * bw + gap / 2, w = bw - gap, yy = y(v), hh = Math.max(v ? 3 : 0, H - B - yy), sel = k === selKey;
