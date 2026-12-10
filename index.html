@@ -289,6 +289,19 @@ main{max-width:1180px;margin:0 auto;padding:22px 18px calc(110px + var(--safe-b)
 @media(max-width:900px){.fgrid{grid-template-columns:1fr}}
 @media(max-width:560px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi b{font-size:16px}.bigbtns{grid-template-columns:1fr}.pseg button{min-width:0;padding:0 10px}}
 
+.svcpick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.svc-chip{cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:6px 12px;border-radius:14px;background:#fff;border:1.5px solid var(--line);font:500 14px Prompt,sans-serif;color:var(--ink);transition:background .15s,border-color .15s,transform .1s}
+.svc-chip small{font:400 12px "IBM Plex Sans Thai",sans-serif;color:var(--ink2)}
+.svc-chip[aria-pressed=true]{background:var(--rose3);border-color:var(--rose);color:var(--rose)}
+.svc-chip[aria-pressed=true]::before{content:"✓";font-weight:700}
+.svc-chip:active{transform:scale(.97)}
+.qty{display:inline-flex;align-items:center;gap:4px;margin-left:4px}
+.qty button{width:26px;height:26px;border-radius:8px;background:#fff;border:1px solid var(--rose2);color:var(--rose);font-weight:700;line-height:1}
+.qty b{min-width:18px;text-align:center}
+.svcsum{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--bg);border-radius:14px;padding:10px 12px;margin-bottom:14px;font-size:14px}
+.svcsum b{font:600 16px Prompt,sans-serif}
+.svcsum .warnamt{color:var(--warn)}
+
 </style>
 </head>
 <body>
@@ -813,6 +826,18 @@ function countUp(el, to){
   requestAnimationFrame(step);
 }
 
+
+const MENU = [
+  {n:"ทาสีเจลมือ", p:200, alias:["เจลมือ"]},
+  {n:"ทาสีเจลเท้า", p:250, alias:["เจลเท้า"]},
+  {n:"ต่อเล็บ PVC+สีเจล", p:499, alias:["ต่อเล็บ PVC + สีเจล","ต่อเล็บ PVC","ต่อเล็บ pvc"]},
+  {n:"ต่อเล็บเจล+ทาสีพื้น", p:550, alias:["ต่อเล็บเจล + ทาสีพื้น","ต่อเล็บเจล"]},
+  {n:"เฟรนช์/ออมเบร", p:100, alias:["เฟรนช์","ออมเบร"]},
+  {n:"เพ้นท์/ติดอะไหล่", p:20, per:true, alias:["เพ้นท์","ติดอะไหล่","อะไหล่"]},
+  {n:"สปามือ", p:250},
+  {n:"สปาเท้า", p:300},
+  {n:"ถอดเจล", p:100, alias:["ล้างเจล"]},
+];
 /* ---------- payments ---------- */
 let payments = [], payDay = 0;
 const paidBooking = id => payments.some(p => p.booking_id === id && !p.voided);
@@ -920,8 +945,11 @@ function openPayForm({booking = null, method = "เงินสด", pick = fals
         <label class="field"><span>ชื่อลูกค้า</span><input name="customer_name" id="pfName" maxlength="60" value="${esc(booking?.nickname || "")}"></label>
         <label class="field"><span>เวลาที่รับเงิน</span><input type="datetime-local" name="paid_at" id="pfAt" value="${localDT()}"></label>
       </div>
-      <label class="field"><span>บริการ</span><input name="service" id="pfSvc" maxlength="200" list="svcList2" value="${esc(booking?.service || "")}"></label>
-      <datalist id="svcList2"><option>ทาสีเจลมือ</option><option>ทาสีเจลเท้า</option><option>ทาสีเจลมือ + เท้า</option><option>ต่อเล็บ PVC + สีเจล</option><option>ต่อเล็บเจล + ทาสีพื้น</option><option>สปามือ</option><option>สปาเท้า</option><option>ถอดเจล</option></datalist>
+      <div class="field" style="margin-bottom:6px"><span>บริการ (เลือกได้หลายอย่าง)</span></div>
+      <div class="svcpick" id="svcPick"></div>
+      <label class="field"><span>บริการอื่น ๆ (ถ้ามี)</span><input id="pfSvcOther" maxlength="120" placeholder="เช่น ลายพิเศษ ต่อเล็บยาวพิเศษ"></label>
+      <input type="hidden" name="service" id="pfSvc">
+      <div class="svcsum" id="svcSum"></div>
       <label class="field"><span>หมายเหตุ</span><input name="note" maxlength="300"></label>
       ${booking && booking.status !== ST.done ? `<label class="notify"><input type="checkbox" id="pfDone" checked> ปิดคิวนี้เป็น “เสร็จแล้ว” ด้วย</label>` : ""}
       <div id="pfErr"></div>
@@ -962,7 +990,7 @@ function openPayForm({booking = null, method = "เงินสด", pick = fals
       $("#pfScan")?.classList.remove("scan");
       const warn = [];
       if (s.is_slip === false && !qr) warn.push("รูปนี้อาจไม่ใช่สลิปโอนเงิน");
-      if (s.amount) $("#pfAmt").value = s.amount;
+      if (s.amount){ $("#pfAmt").value = s.amount; syncSvc(); }
       if (s.sender_name) $("#pfSender").value = s.sender_name;
       if (s.bank && !$("#pfBank").value) $("#pfBank").value = s.bank;
       if (s.ref && !$("#pfRef").value) $("#pfRef").value = s.ref;
@@ -986,8 +1014,50 @@ function openPayForm({booking = null, method = "เงินสด", pick = fals
     }
   }
   document.querySelectorAll("#mseg button").forEach(b => b.addEventListener("click", () => setM(b.dataset.m)));
-  document.querySelectorAll("[data-amt]").forEach(b => b.addEventListener("click", () => { $("#pfAmt").value = b.dataset.amt; }));
-  const bk = $("#pfBk"); if (bk) bk.addEventListener("change", () => { const b = data.bookings.find(x => x.id === Number(bk.value)); if (b){ $("#pfName").value = b.nickname; $("#pfSvc").value = b.service; } });
+  // ---- multi-service picker ----
+  const sel = {}; // name -> qty
+  const drawSvc = () => {
+    $("#svcPick").innerHTML = MENU.map((m, i) => {
+      const on = !!sel[m.n];
+      return `<span class="svc-chip" role="button" tabindex="0" data-si="${i}" aria-pressed="${on}">${esc(m.n)} <small>${m.per ? `${m.p}/เล็บ` : m.p}</small>${on && m.per ? `<span class="qty"><button type="button" data-q="-1" data-si="${i}" aria-label="ลดจำนวนเล็บ">−</button><b>${sel[m.n]}</b><button type="button" data-q="1" data-si="${i}" aria-label="เพิ่มจำนวนเล็บ">+</button></span>` : ""}</span>`;
+    }).join("");
+    syncSvc();
+  };
+  const syncSvc = () => {
+    const parts = MENU.filter(m => sel[m.n]).map(m => m.per ? `${m.n} ${sel[m.n]} เล็บ` : m.n);
+    const other = $("#pfSvcOther").value.trim(); if (other) parts.push(other);
+    $("#pfSvc").value = parts.join(", ");
+    const total = MENU.reduce((t, m) => t + (sel[m.n] ? m.p * (m.per ? sel[m.n] : 1) : 0), 0);
+    const amt = Number(String($("#pfAmt").value).replace(/[, ]/g, "")) || 0;
+    const box = $("#svcSum");
+    if (!parts.length){ box.innerHTML = `<span class="meta" style="margin:0">ยังไม่ได้เลือกบริการ</span>`; return; }
+    box.innerHTML = `<span>${parts.length} รายการ · ราคาตามเมนู <b>${money(total)}</b> บาท${other ? " + อื่น ๆ" : ""}</span>`
+      + (total && amt && Math.abs(amt - total) >= 1 && !other ? `<span class="warnamt">ยอดรับ ${money(amt)} ${amt > total ? "มากกว่า" : "น้อยกว่า"}เมนู ${money(Math.abs(amt - total))}</span>` : "")
+      + (total && !amt ? `<button type="button" class="qb" id="useTotal">ใช้ยอด ${money(total)}</button>` : "");
+    const u = $("#useTotal"); if (u) u.addEventListener("click", () => { $("#pfAmt").value = total; syncSvc(); });
+  };
+  const preset = txt => {
+    Object.keys(sel).forEach(k => delete sel[k]);
+    let rest = String(txt || "");
+    for (const m of MENU) for (const a of [m.n, ...(m.alias || [])]) if (rest.includes(a)){ sel[m.n] = m.per ? 2 : 1; rest = rest.replace(a, ""); break; }
+    rest = rest.replace(/[+,·]/g, " ").replace(/\s+/g, " ").trim();
+    $("#pfSvcOther").value = rest.length > 1 ? rest : "";
+    drawSvc();
+  };
+  $("#svcPick").addEventListener("click", e => {
+    const q = e.target.closest("[data-q]");
+    if (q){ e.stopPropagation(); const m = MENU[+q.dataset.si]; sel[m.n] = Math.max(1, Math.min(10, (sel[m.n] || 1) + Number(q.dataset.q))); drawSvc(); return; }
+    const c = e.target.closest(".svc-chip"); if (!c) return;
+    const m = MENU[+c.dataset.si];
+    if (sel[m.n]) delete sel[m.n]; else sel[m.n] = m.per ? 2 : 1;
+    drawSvc();
+  });
+  $("#svcPick").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("svc-chip")){ e.preventDefault(); e.target.click(); } });
+  $("#pfSvcOther").addEventListener("input", syncSvc);
+  $("#pfAmt").addEventListener("input", syncSvc);
+  preset(booking?.service || "");
+  document.querySelectorAll("[data-amt]").forEach(b => b.addEventListener("click", () => { $("#pfAmt").value = b.dataset.amt; syncSvc(); }));
+  const bk = $("#pfBk"); if (bk) bk.addEventListener("change", () => { const b = data.bookings.find(x => x.id === Number(bk.value)); if (b){ $("#pfName").value = b.nickname; preset(b.service); } });
   setM(m);
   if (pick) setTimeout(() => $("#pfFile")?.click(), 250);
   $("#payForm").addEventListener("submit", async e => {
@@ -1085,7 +1155,7 @@ function renderFin(replay){
   const hint = keyLabel(selKey, period, true);
   $("#donutHint").textContent = hint;
   drawDonut(rows);
-  drawRank("#rankSvc", rows, p => p.service || "ไม่ระบุบริการ", 5);
+  drawRankSvc(rows);
   drawRank("#rankStaff", rows, p => p.staff_name || "ไม่ระบุ", 8);
 }
 function niceMax(v){ if (v <= 0) return 1000; const raw = v / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p * 4; }
@@ -1127,6 +1197,25 @@ function drawDonut(rows){
   $("#donut").innerHTML = `<svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="52" fill="none" stroke="#f1ecee" stroke-width="22"/>${circles}<text x="70" y="66" text-anchor="middle" style="font:600 20px Prompt,sans-serif;fill:#3a1d2b">${rows.length}</text><text x="70" y="86" text-anchor="middle" style="font:12px 'IBM Plex Sans Thai';fill:#7b5b69">รายการ</text></svg>
     <div class="legend">${parts.map(p => `<div><i style="background:${COLORS[p.m]}"></i>${p.m === "โอน/พร้อมเพย์" ? "โอน / พร้อมเพย์" : p.m}<b>${tot ? Math.round(p.v / tot * 100) : 0}%</b></div><div class="meta" style="margin:-6px 0 0 20px">${money(p.v)} บาท</div>`).join("")}</div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll("#donut .seg2").forEach(c => c.setAttribute("stroke-dasharray", `${c.dataset.len} ${C}`))));
+}
+
+function svcParts(txt){
+  const parts = String(txt || "").split(/\s*,\s*/).filter(Boolean);
+  return parts.map(t => { const m = MENU.find(x => t.startsWith(x.n) || (x.alias || []).some(a => t.startsWith(a)));
+    const q = m && m.per ? (Number((t.match(/(\d+)\s*เล็บ/) || [])[1]) || 1) : 1;
+    return {name: m ? m.n : t, w: m ? m.p * q : 0}; });
+}
+function drawRankSvc(rows){
+  const m = {};
+  for (const p of rows){
+    const parts = svcParts(p.service);
+    if (!parts.length){ m["ไม่ระบุบริการ"] = (m["ไม่ระบุบริการ"] || 0) + p.amount; continue; }
+    const W = parts.reduce((t, x) => t + x.w, 0);
+    for (const x of parts) m[x.name] = (m[x.name] || 0) + p.amount * (W ? x.w / W : 1 / parts.length);
+  }
+  const arr = Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 6), top = arr[0]?.[1] || 1;
+  $("#rankSvc").innerHTML = arr.length ? arr.map(([k, v]) => `<div class="r"><span>${esc(k)}</span><b>${money(Math.round(v))}</b><div class="track"><div class="fill" data-w="${v / top * 100}"></div></div></div>`).join("") : `<div class="meta">ยังไม่มีข้อมูลในช่วงนี้</div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll("#rankSvc .fill").forEach(f => f.style.width = f.dataset.w + "%")));
 }
 function drawRank(sel, rows, keyFn, n){
   const m = {}; for (const p of rows){ const k = keyFn(p); m[k] = (m[k] || 0) + p.amount; }
