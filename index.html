@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbeef2">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sugar Nail">
+<title>Sugar Nail · หลังร้าน</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d9577f'/%3E%3Cpath d='M22 44c0-10 4-24 10-24s10 14 10 24c0 4-4 6-10 6s-10-2-10-6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf4f1; --paper:#fffdfb; --ink:#3a1d2b; --ink2:#7b5b69; --line:#efdfe3;
+  --rose:#d9577f; --rose2:#f7d3de; --rose3:#fdeef3; --gold:#b98a43; --gold2:#f6ead6;
+  --ok:#2f8a5b; --ok2:#e1f4e9; --warn:#c07a12; --warn2:#fdf0d9; --bad:#b93a56; --bad2:#fbe3e8; --mute2:#f1ecee;
+  --r:20px; --shadow:0 1px 2px rgba(58,29,43,.05),0 8px 24px -12px rgba(58,29,43,.18);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif}
+h1,h2,h3,.disp,button,.tab,.chip,.num{font-family:Prompt,"IBM Plex Sans Thai",sans-serif}
+button{font-size:15px;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+input,select,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- login ---------- */
+#login{min-height:100dvh;display:grid;place-items:center;padding:28px 18px;background:
+  radial-gradient(1200px 500px at 50% -10%,#f9dbe5 0%,transparent 60%),var(--bg)}
+.lcard{width:min(380px,100%);text-align:center}
+.mark{width:64px;height:64px;border-radius:20px;background:var(--rose);display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 12px 30px -10px rgba(217,87,127,.6)}
+.lcard h1{font-size:28px;margin:0;font-weight:600;letter-spacing:-.01em}
+.lcard p{margin:4px 0 22px;color:var(--ink2)}
+.dots{display:flex;justify-content:center;gap:12px;height:20px;margin-bottom:8px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--rose);transition:.15s}
+.dots i.on{background:var(--rose)}
+.lerr{min-height:24px;color:var(--bad);font-size:14px;margin-bottom:8px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pad button{height:68px;border-radius:18px;background:var(--paper);font-size:26px;font-weight:500;box-shadow:var(--shadow);transition:transform .08s}
+.pad button:active{transform:scale(.96);background:var(--rose3)}
+.pad .ghost{background:transparent;box-shadow:none;font-size:15px;color:var(--ink2)}
+.remember{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;color:var(--ink2);font-size:14px}
+.remember input{width:18px;height:18px;accent-color:var(--rose)}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+/* ---------- app shell ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(251,244,241,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:600 18px Prompt,sans-serif;margin-right:auto}
+.brand .mark{width:36px;height:36px;border-radius:11px;margin:0;box-shadow:none}
+.brand small{display:block;font:400 12px "IBM Plex Sans Thai",sans-serif;color:var(--ink2);margin-top:-2px}
+.live{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(47,138,91,.5);animation:pulse 2s infinite}
+.live.off i{background:var(--bad);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(47,138,91,0)}100%{box-shadow:0 0 0 0 rgba(47,138,91,0)}}
+.iconbtn{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--paper);box-shadow:var(--shadow)}
+.iconbtn svg{width:20px;height:20px}
+.who{font-size:13px;color:var(--ink2);text-align:right;line-height:1.2}
+.who b{display:block;color:var(--ink);font:500 14px Prompt,sans-serif}
+
+main{max-width:1180px;margin:0 auto;padding:22px 18px calc(110px + var(--safe-b))}
+.hello{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 20px;margin-bottom:18px}
+.hello h2{margin:0;font-size:clamp(26px,4.4vw,38px);line-height:1.1;font-weight:600;letter-spacing:-.015em}
+.hello p{margin:4px 0 0;color:var(--ink2)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{height:44px;padding:0 16px;border-radius:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;background:var(--paper);box-shadow:var(--shadow)}
+.btn.primary{background:var(--rose);color:#fff;box-shadow:0 10px 24px -12px rgba(217,87,127,.8)}
+.btn svg{width:18px;height:18px}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.stat{background:var(--paper);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);text-align:left;position:relative;overflow:hidden}
+.stat .num{font-size:clamp(30px,5vw,40px);font-weight:600;line-height:1}
+.stat .lbl{font-size:14px;color:var(--ink2);margin-top:6px}
+.stat.rose{background:linear-gradient(135deg,#de6a8e,#c94671);color:#fff}
+.stat.rose .lbl{color:rgba(255,255,255,.88)}
+.stat.alert .num{color:var(--warn)}
+.stat.alert.has::after{content:"";position:absolute;top:14px;right:14px;width:10px;height:10px;border-radius:50%;background:var(--warn);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+.tabs{display:flex;gap:6px;background:var(--mute2);padding:5px;border-radius:16px;width:fit-content;max-width:100%;overflow-x:auto;margin-bottom:16px}
+.tab{height:40px;padding:0 16px;border-radius:12px;font-weight:500;color:var(--ink2);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.tab[aria-selected=true]{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.tab .badge{min-width:20px;height:20px;border-radius:10px;background:var(--rose);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.search{flex:1 1 240px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--paper);padding:0 14px 0 40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%237b5b69' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:13px center}
+.chip{height:36px;padding:0 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink2)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* timeline */
+.day{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font:600 15px Prompt,sans-serif;color:var(--gold)}
+.day::after{content:"";flex:1;height:1px;background:var(--line)}
+.day:first-child{margin-top:4px}
+.card{display:grid;grid-template-columns:78px minmax(0,1fr);gap:4px 16px;background:var(--paper);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);margin-bottom:10px;border-left:5px solid var(--line);cursor:pointer;transition:transform .12s}
+.card:hover{transform:translateY(-1px)}
+.card.s-wait{border-left-color:var(--warn)}.card.s-ok{border-left-color:var(--ok)}.card.s-done{border-left-color:#c9bcc2;opacity:.78}.card.s-cancel{border-left-color:var(--bad);opacity:.6}
+.card.now{outline:2px solid var(--rose);outline-offset:-2px}
+.time{font:600 26px/1.05 Prompt,sans-serif}
+.time small{display:block;font:400 12px "IBM Plex Sans Thai",sans-serif;color:var(--ink2);margin-top:4px}
+.cname{font:600 18px Prompt,sans-serif;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.svc{margin-top:2px;overflow-wrap:anywhere}
+.meta{color:var(--ink2);font-size:14px;margin-top:4px;overflow-wrap:anywhere}
+.pill{font:500 12px Prompt,sans-serif;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.p-wait{background:var(--warn2);color:var(--warn)}.p-ok{background:var(--ok2);color:var(--ok)}.p-done{background:var(--mute2);color:var(--ink2)}.p-cancel{background:var(--bad2);color:var(--bad)}
+.p-src{background:var(--gold2);color:var(--gold)}
+.quick{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.qb{height:38px;padding:0 14px;border-radius:12px;font-weight:500;font-size:14px;display:inline-flex;align-items:center;gap:6px;background:var(--mute2)}
+.qb.ok{background:var(--ok);color:#fff}.qb.done{background:var(--ink);color:#fff}.qb.no{background:var(--bad2);color:var(--bad)}
+.qb.tel{background:var(--rose3);color:var(--rose);text-decoration:none}
+.empty{background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--r);padding:36px 20px;text-align:center;color:var(--ink2)}
+.empty b{display:block;font:600 18px Prompt,sans-serif;color:var(--ink);margin-bottom:4px}
+
+/* chats */
+.chatlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.cl{background:var(--paper);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);text-align:left;width:100%}
+.cl .row{display:flex;align-items:center;gap:12px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--rose2);color:var(--rose);display:grid;place-items:center;font:600 17px Prompt,sans-serif;flex:none}
+.cl b{font:600 16px Prompt,sans-serif;display:block}
+.cl .last{color:var(--ink2);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px}
+
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(40,18,28,.36);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:41;background:var(--paper);box-shadow:0 -10px 40px rgba(40,18,28,.2);display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.2,.8,.2,1);
+  left:0;right:0;bottom:0;max-height:92dvh;border-radius:26px 26px 0 0;transform:translateY(105%)}
+.sheet.open{transform:none}
+@media(min-width:900px){.sheet{left:auto;top:0;width:480px;max-height:none;border-radius:26px 0 0 26px;transform:translateX(105%)}}
+.sh-h{padding:18px 20px 12px;display:flex;align-items:start;gap:12px;border-bottom:1px solid var(--line)}
+.sh-h h3{margin:0;font-size:22px;font-weight:600;flex:1;line-height:1.2}
+.sh-h h3 small{display:block;font:400 14px "IBM Plex Sans Thai",sans-serif;color:var(--ink2);margin-top:4px}
+.sh-b{padding:16px 20px calc(24px + var(--safe-b));overflow-y:auto}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:10px 12px;margin:0 0 18px}
+.kv dt{color:var(--ink2);font-size:14px}.kv dd{margin:0;overflow-wrap:anywhere}
+.sect{font:600 14px Prompt,sans-serif;color:var(--gold);margin:20px 0 10px;letter-spacing:.02em}
+.bubbles{display:flex;flex-direction:column;gap:6px;background:var(--bg);border-radius:16px;padding:12px}
+.bb{max-width:86%;padding:8px 12px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45}
+.bb.u{align-self:flex-end;background:#c8f0bf;border-bottom-right-radius:6px}
+.bb.a{align-self:flex-start;background:var(--paper);border-bottom-left-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-size:14px;color:var(--ink2);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:10px 12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.notify{display:flex;gap:10px;align-items:center;background:var(--rose3);border-radius:14px;padding:12px 14px;margin:6px 0 14px;font-size:14px}
+.notify input{width:20px;height:20px;accent-color:var(--rose);flex:none}
+.bigacts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bigacts .qb{height:48px;justify-content:center;font-size:15px}
+
+/* bottom nav (mobile) */
+.fab{position:fixed;right:18px;bottom:calc(20px + var(--safe-b));z-index:30;height:56px;padding:0 22px;border-radius:18px;background:var(--rose);color:#fff;font:600 16px Prompt,sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 14px 30px -10px rgba(217,87,127,.85)}
+.fab svg{width:22px;height:22px}
+.toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-20px);opacity:0;z-index:60;background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;box-shadow:var(--shadow);transition:.25s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.err{background:var(--bad2);color:var(--bad);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+
+@media(max-width:720px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .who,.live span{display:none}
+  .card{grid-template-columns:62px minmax(0,1fr);padding:14px}
+  .time{font-size:21px}
+  .quick{grid-column:1/-1}
+  .hello .actions .btn span{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="login" aria-label="เข้าสู่ระบบพนักงาน">
+  <div class="lcard">
+    <div class="mark"><svg width="30" height="30" viewBox="0 0 64 64"><path d="M20 46c0-12 5-28 12-28s12 16 12 28c0 5-5 7-12 7s-12-2-12-7z" fill="#fff"/><path d="M27 30c1-4 3-7 5-7" stroke="#d9577f" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
+    <h1>Sugar Nail</h1>
+    <p>ระบบหลังร้านสำหรับพนักงาน · ใส่ PIN</p>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="lerr" id="lerr" role="alert"></div>
+    <div class="pad" id="pad"></div>
+    <label class="remember"><input type="checkbox" id="remember" checked> จดจำเครื่องนี้</label>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="topin">
+      <div class="brand"><div class="mark"><svg width="18" height="18" viewBox="0 0 64 64"><path d="M20 46c0-12 5-28 12-28s12 16 12 28c0 5-5 7-12 7s-12-2-12-7z" fill="#fff"/></svg></div><div>Sugar Nail<small>หลังร้าน · คิวลูกค้า</small></div></div>
+      <div class="live" id="live"><i></i><span id="liveTxt">กำลังโหลด</span></div>
+      <div class="who"><b id="staffName">-</b>กำลังใช้งาน</div>
+      <button class="iconbtn" id="btnRefresh" aria-label="รีเฟรช"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+      <button class="iconbtn" id="btnLogout" aria-label="ออกจากระบบ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <div id="err"></div>
+    <div class="hello">
+      <div><h2 id="hDate">วันนี้</h2><p id="hSub">คิวลูกค้าจาก LINE และหน้าร้าน</p></div>
+      <div class="actions">
+        <button class="btn" id="btnXls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>ดาวน์โหลด Excel</span></button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat rose"><div class="num" id="sToday">–</div><div class="lbl">คิววันนี้</div></div>
+      <div class="stat alert" id="stWait"><div class="num" id="sWait">–</div><div class="lbl">รอยืนยัน</div></div>
+      <div class="stat"><div class="num" id="sTom">–</div><div class="lbl">คิวพรุ่งนี้</div></div>
+      <div class="stat"><div class="num" id="sDone">–</div><div class="lbl">ทำเสร็จวันนี้</div></div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-t="today" aria-selected="true">วันนี้</button>
+      <button class="tab" role="tab" data-t="wait" aria-selected="false">รอยืนยัน <span class="badge hidden" id="bWait">0</span></button>
+      <button class="tab" role="tab" data-t="all" aria-selected="false">คิวทั้งหมด</button>
+      <button class="tab" role="tab" data-t="chat" aria-selected="false">แชทลูกค้า</button>
+    </div>
+
+    <div class="toolbar" id="toolbar">
+      <input class="search" id="q" type="search" placeholder="ค้นหาชื่อ เบอร์โทร หรือบริการ" aria-label="ค้นหา">
+      <div id="rangeChips" class="hidden" style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="chip" data-r="upcoming" aria-pressed="true">ที่จะมาถึง</button>
+        <button class="chip" data-r="past" aria-pressed="false">ย้อนหลัง</button>
+        <button class="chip" data-r="every" aria-pressed="false">ทั้งหมด</button>
+      </div>
+    </div>
+    <div id="view"></div>
+  </main>
+
+  <button class="fab" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>เพิ่มคิว</button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="sh-h"><h3 id="shTitle"></h3><button class="iconbtn" id="shClose" aria-label="ปิด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sh-b" id="shBody"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script>
+(() => {
+const API = "https://nzwasmeyoknguedswbwp.supabase.co/functions/v1/staff-api";
+const KEY = "sugarnail_staff_pin";
+const ST = {wait:"รอยืนยัน", ok:"ยืนยันแล้ว", cancel:"ยกเลิก", done:"เสร็จแล้ว"};
+const stCls = s => s===ST.wait?"wait":s===ST.ok?"ok":s===ST.done?"done":"cancel";
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let pin = "", entry = "", data = null, tab = "today", range = "upcoming", seenIds = null, timer = null;
+
+/* ---------- API ---------- */
+async function api(action, extra = {}){
+  const res = await fetch(API, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({pin, action, ...extra})});
+  let j = {}; try { j = await res.json(); } catch(e){}
+  if (res.status === 401){ logout("PIN หมดสิทธิ์ใช้งาน กรุณาเข้าสู่ระบบใหม่"); throw new Error("auth"); }
+  if (!res.ok) throw new Error(j.error || ("HTTP " + res.status));
+  return j;
+}
+
+/* ---------- login ---------- */
+function drawDots(shake){
+  const n = Math.max(4, entry.length);
+  $("#dots").innerHTML = Array.from({length:n}, (_, i) => `<i class="${i < entry.length ? "on" : ""}"></i>`).join("");
+  if (shake){ const d = $("#dots"); d.classList.remove("shake"); void d.offsetWidth; d.classList.add("shake"); }
+}
+$("#pad").innerHTML = ["1","2","3","4","5","6","7","8","9","ล้าง","0","ตกลง"].map(k =>
+  `<button type="button" class="${k.length>1?"ghost":""}" data-k="${k}" aria-label="${k}">${k==="ตกลง"?"<b style='color:var(--rose)'>ตกลง</b>":k}</button>`).join("");
+$("#pad").addEventListener("click", e => { const b = e.target.closest("button"); if (b) key(b.dataset.k); });
+document.addEventListener("keydown", e => {
+  if ($("#login").classList.contains("hidden")) { if (e.key === "Escape") closeSheet(); return; }
+  if (/^[0-9]$/.test(e.key)) key(e.key); else if (e.key === "Backspace") key("del"); else if (e.key === "Enter") key("ตกลง");
+});
+function key(k){
+  $("#lerr").textContent = "";
+  if (k === "ล้าง") entry = ""; else if (k === "del") entry = entry.slice(0,-1);
+  else if (k === "ตกลง") return tryLogin();
+  else if (entry.length < 8) entry += k;
+  drawDots();
+}
+async function tryLogin(auto){
+  clearTimeout(key.t);
+  if (entry.length < 4){ if (!auto){ $("#lerr").textContent = "PIN ต้องมีอย่างน้อย 4 หลัก"; drawDots(true); } return; }
+  pin = entry;
+  try {
+    const r = await fetch(API, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({pin, action:"login"})});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "เข้าสู่ระบบไม่ได้");
+    try { ($("#remember").checked ? localStorage : sessionStorage).setItem(KEY, pin); } catch(e){}
+    entry = ""; drawDots(); start(j.name);
+  } catch(e){ entry = ""; drawDots(true); $("#lerr").textContent = e.message === "Failed to fetch" ? "เชื่อมต่ออินเทอร์เน็ตไม่ได้" : e.message; }
+}
+function logout(msg){
+  try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch(e){}
+  pin = ""; data = null; seenIds = null; clearInterval(timer);
+  $("#app").classList.add("hidden"); $("#login").classList.remove("hidden"); closeSheet();
+  $("#lerr").textContent = msg || ""; drawDots();
+}
+$("#btnLogout").addEventListener("click", () => logout());
+
+/* ---------- app ---------- */
+function start(name){
+  $("#staffName").textContent = name || "พนักงาน";
+  $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
+  load(); clearInterval(timer); timer = setInterval(load, 30000);
+}
+async function load(){
+  try {
+    const j = await api("data");
+    const pendingNew = seenIds ? j.bookings.filter(b => !seenIds.has(b.id) && b.status === ST.wait) : [];
+    seenIds = new Set(j.bookings.map(b => b.id));
+    data = j; $("#err").innerHTML = "";
+    $("#live").classList.remove("off");
+    $("#liveTxt").textContent = "อัปเดต " + new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"});
+    render();
+    if (pendingNew.length){ chime(); toast(`🔔 คิวใหม่ ${pendingNew.length} คิว รอยืนยัน`); }
+  } catch(e){
+    if (e.message === "auth") return;
+    $("#live").classList.add("off"); $("#liveTxt").textContent = "ออฟไลน์";
+    $("#err").innerHTML = `<div class="err">โหลดข้อมูลไม่สำเร็จ (${esc(e.message)}) ระบบจะลองใหม่อัตโนมัติ</div>`;
+  }
+}
+$("#btnRefresh").addEventListener("click", load);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && pin) load(); });
+
+const thDay = iso => { const [y,m,d] = iso.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"long"}); };
+const active = b => b.status !== ST.cancel;
+function nowHM(){ return new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Bangkok"}); }
+
+function render(){
+  if (!data) return;
+  const {bookings, today, tomorrow} = data;
+  $("#hDate").textContent = thDay(today);
+  const tToday = bookings.filter(b => b.booking_date === today && active(b));
+  const waits = bookings.filter(b => b.status === ST.wait && b.booking_date >= today);
+  $("#sToday").textContent = tToday.length;
+  $("#sWait").textContent = waits.length; $("#stWait").classList.toggle("has", waits.length > 0);
+  $("#sTom").textContent = bookings.filter(b => b.booking_date === tomorrow && active(b)).length;
+  $("#sDone").textContent = bookings.filter(b => b.booking_date === today && b.status === ST.done).length;
+  $("#bWait").textContent = waits.length; $("#bWait").classList.toggle("hidden", !waits.length);
+  document.title = (waits.length ? `(${waits.length}) ` : "") + "Sugar Nail · หลังร้าน";
+  $("#hSub").textContent = tToday.length ? `วันนี้มี ${tToday.length} คิว · รอยืนยัน ${waits.length}` : "วันนี้ยังไม่มีคิว";
+  $("#toolbar").classList.toggle("hidden", tab === "today");
+  $("#rangeChips").classList.toggle("hidden", tab !== "all");
+  $("#q").placeholder = tab === "chat" ? "ค้นหาชื่อลูกค้าหรือข้อความ" : "ค้นหาชื่อ เบอร์โทร หรือบริการ";
+  if (tab === "chat") return renderChats();
+  const q = $("#q").value.trim().toLowerCase();
+  let rows;
+  if (tab === "today") rows = bookings.filter(b => b.booking_date === today);
+  else if (tab === "wait") rows = waits;
+  else rows = bookings.filter(b => range === "upcoming" ? b.booking_date >= today : range === "past" ? b.booking_date < today : true);
+  if (q && tab !== "today") rows = rows.filter(b => [b.nickname,b.phone,b.service,b.note,b.display_name].join(" ").toLowerCase().includes(q));
+  if (tab === "all" && range === "past") rows = rows.slice().reverse();
+  if (!rows.length){
+    const msg = tab === "today" ? ["วันนี้ยังว่าง","ถ้ามีลูกค้า walk-in กด “เพิ่มคิว” ได้เลย"] : tab === "wait" ? ["ไม่มีคิวค้างยืนยัน","เรียบร้อยดีมาก ✨"] : ["ไม่พบคิว","ลองเปลี่ยนคำค้นหรือช่วงเวลา"];
+    $("#view").innerHTML = `<div class="empty"><b>${msg[0]}</b>${msg[1]}</div>`; return;
+  }
+  const hm = nowHM(); let html = "", last = "", markedNow = false;
+  for (const b of rows){
+    if (tab !== "today" && b.booking_date !== last){ last = b.booking_date; html += `<div class="day">${esc(thDay(b.booking_date))}${b.booking_date===today?" · วันนี้":b.booking_date===tomorrow?" · พรุ่งนี้":""}</div>`; }
+    let isNow = false;
+    if (tab === "today" && !markedNow && active(b) && b.status !== ST.done && b.booking_time >= hm.slice(0,2)+":00"){ isNow = true; markedNow = true; }
+    html += card(b, isNow);
+  }
+  $("#view").innerHTML = html;
+}
+function card(b, isNow){
+  const c = stCls(b.status), tel = String(b.phone||"").replace(/[^0-9+]/g,"");
+  const src = b.source && b.source !== "LINE" ? `<span class="pill p-src">${esc(b.source)}</span>` : "";
+  let q = "";
+  if (b.status === ST.wait) q = `<button class="qb ok" data-act="ok" data-id="${b.id}">✓ ยืนยันคิว</button><button class="qb no" data-act="cancel" data-id="${b.id}">ไม่รับ</button>`;
+  else if (b.status === ST.ok) q = `<button class="qb done" data-act="done" data-id="${b.id}">ทำเสร็จแล้ว</button>`;
+  if (tel && b.status !== ST.cancel) q += `<a class="qb tel" href="tel:${esc(tel)}" data-stop="1">โทร</a>`;
+  return `<article class="card s-${c}${isNow?" now":""}" data-open="${b.id}" tabindex="0" aria-label="คิว ${esc(b.nickname)} เวลา ${esc(b.booking_time)}">
+    <div class="time">${esc(b.booking_time)}<small>#${b.id}</small></div>
+    <div><div class="cname">${esc(b.nickname)} <span class="pill p-${c}">${esc(b.status)}</span>${src}</div>
+      <div class="svc">${esc(b.service)}</div>
+      <div class="meta">${b.phone?esc(b.phone)+" · ":""}${b.display_name?"LINE: "+esc(b.display_name):b.source==="LINE"?"LINE":"บันทึกโดยพนักงาน"}${b.note?" · "+esc(b.note):""}</div></div>
+    ${q?`<div class="quick">${q}</div>`:""}
+  </article>`;
+}
+function renderChats(){
+  const q = $("#q").value.trim().toLowerCase();
+  const list = (data.chats||[]).filter(c => !q || ((c.display_name||"") + " " + (c.history||[]).map(m=>m.content).join(" ")).toLowerCase().includes(q));
+  if (!list.length){ $("#view").innerHTML = `<div class="empty"><b>ยังไม่มีแชท</b>ข้อความที่ลูกค้าพิมพ์หาบอทจะแสดงที่นี่</div>`; return; }
+  $("#view").innerHTML = `<div class="chatlist">${list.map((c,i) => {
+    const h = Array.isArray(c.history) ? c.history : [];
+    const lastU = [...h].reverse().find(m => m.role === "user");
+    const nm = c.display_name || "ลูกค้า";
+    const nb = data.bookings.filter(b => b.line_user_id === c.line_user_id && active(b)).length;
+    return `<button class="cl" data-chat="${i}"><div class="row"><div class="av">${esc(nm.slice(0,1))}</div><div style="flex:1"><b>${esc(nm)}</b><span class="meta" style="margin:0">${esc(new Date(c.updated_at).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"}))}${nb?` · ${nb} คิว`:""}</span></div></div><div class="last">${esc(lastU ? lastU.content : "-")}</div></button>`;
+  }).join("")}</div>`;
+}
+
+/* ---------- interactions ---------- */
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+  tab = t.dataset.t; document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t)); render();
+}));
+document.querySelectorAll("#rangeChips .chip").forEach(c => c.addEventListener("click", () => {
+  range = c.dataset.r; document.querySelectorAll("#rangeChips .chip").forEach(x => x.setAttribute("aria-pressed", x === c)); render();
+}));
+$("#q").addEventListener("input", render);
+$("#view").addEventListener("click", e => {
+  if (e.target.closest("[data-stop]")) return;
+  const a = e.target.closest("[data-act]");
+  if (a){ e.stopPropagation(); quickAct(Number(a.dataset.id), a.dataset.act); return; }
+  const o = e.target.closest("[data-open]"); if (o) return openBooking(Number(o.dataset.open));
+  const c = e.target.closest("[data-chat]"); if (c) return openChat(data.chats[Number(c.dataset.chat)]);
+});
+$("#view").addEventListener("keydown", e => { if (e.key === "Enter"){ const o = e.target.closest("[data-open]"); if (o) openBooking(Number(o.dataset.open)); } });
+
+async function setStatus(id, status, notify){
+  const r = await api("set_status", {id, status, notify});
+  const i = data.bookings.findIndex(b => b.id === id); if (i >= 0) data.bookings[i] = r.booking;
+  render();
+  toast(status === ST.ok ? (r.notified ? "ยืนยันคิวและแจ้งลูกค้าทาง LINE แล้ว ✓" : "ยืนยันคิวแล้ว ✓") : status === ST.cancel ? (r.notified ? "ยกเลิกคิวและแจ้งลูกค้าแล้ว" : "ยกเลิกคิวแล้ว") : "บันทึกว่าทำเสร็จแล้ว 💅");
+  return r;
+}
+async function quickAct(id, act){
+  const b = data.bookings.find(x => x.id === id); if (!b) return;
+  const canLine = b.line_user_id && b.line_user_id.startsWith("U");
+  try {
+    if (act === "ok") await setStatus(id, ST.ok, canLine);
+    else if (act === "done") await setStatus(id, ST.done, false);
+    else if (act === "cancel") openBooking(id, true);
+  } catch(e){ if (e.message !== "auth") toast("ทำรายการไม่สำเร็จ: " + e.message); }
+}
+
+/* ---------- sheet ---------- */
+let lastFocus = null;
+function openSheet(title, html){
+  lastFocus = document.activeElement;
+  $("#shTitle").innerHTML = title; $("#shBody").innerHTML = html;
+  $("#scrim").classList.add("open"); $("#sheet").classList.add("open");
+  setTimeout(() => $("#shClose").focus(), 50);
+}
+function closeSheet(){ $("#scrim").classList.remove("open"); $("#sheet").classList.remove("open"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+$("#scrim").addEventListener("click", closeSheet); $("#shClose").addEventListener("click", closeSheet);
+
+function bubbles(h){ return h.length ? `<div class="bubbles">${h.map(m => `<div class="bb ${m.role==="user"?"u":"a"}">${esc(m.content)}</div>`).join("")}</div>` : `<div class="empty" style="padding:18px">ไม่มีข้อความ</div>`; }
+
+function openBooking(id, focusCancel){
+  const b = data.bookings.find(x => x.id === id); if (!b) return;
+  const canLine = b.line_user_id && b.line_user_id.startsWith("U");
+  const chat = (data.chats||[]).find(c => c.line_user_id === b.line_user_id);
+  const tel = String(b.phone||"").replace(/[^0-9+]/g,"");
+  const acts = [];
+  if (b.status !== ST.ok && b.status !== ST.done) acts.push(`<button class="qb ok" data-s="${ST.ok}">✓ ยืนยันคิว</button>`);
+  if (b.status !== ST.done && b.status !== ST.cancel) acts.push(`<button class="qb done" data-s="${ST.done}">ทำเสร็จแล้ว</button>`);
+  if (b.status !== ST.cancel) acts.push(`<button class="qb no" data-s="${ST.cancel}">ยกเลิกคิว</button>`);
+  if (b.status === ST.cancel || b.status === ST.done) acts.push(`<button class="qb" data-s="${ST.wait}">กลับเป็นรอยืนยัน</button>`);
+  openSheet(`${esc(b.nickname)} <small>คิว #${b.id} · ${esc(thDay(b.booking_date))} ${esc(b.booking_time)} น.</small>`, `
+    <dl class="kv">
+      <dt>สถานะ</dt><dd><span class="pill p-${stCls(b.status)}">${esc(b.status)}</span></dd>
+      <dt>บริการ</dt><dd>${esc(b.service)}</dd>
+      <dt>เบอร์โทร</dt><dd>${b.phone?`<a href="tel:${esc(tel)}" style="color:var(--rose);font-weight:600">${esc(b.phone)}</a>`:"-"}</dd>
+      <dt>ช่องทาง</dt><dd>${esc(b.source||"LINE")}${b.display_name?` · ${esc(b.display_name)}`:""}</dd>
+      <dt>จองเมื่อ</dt><dd>${esc(new Date(b.created_at).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"}))}</dd>
+    </dl>
+    ${canLine ? `<label class="notify"><input type="checkbox" id="shNotify" checked> แจ้งลูกค้าทาง LINE อัตโนมัติเมื่อยืนยันหรือยกเลิก</label>` : ""}
+    <div class="bigacts">${acts.join("")}</div>
+    <div class="sect">หมายเหตุ</div>
+    <label class="field"><textarea id="shNote" rows="2" placeholder="เช่น ลายที่ลูกค้าเลือก ทรงเล็บ">${esc(b.note||"")}</textarea></label>
+    <button class="qb" id="shSaveNote">บันทึกหมายเหตุ</button>
+    ${chat ? `<div class="sect">ข้อความที่ลูกค้าพิมพ์</div>${bubbles(chat.history||[])}` : ""}
+  `);
+  $("#shBody").querySelectorAll("[data-s]").forEach(btn => btn.addEventListener("click", async () => {
+    btn.disabled = true;
+    try { await setStatus(id, btn.dataset.s, !!($("#shNotify") && $("#shNotify").checked)); closeSheet(); }
+    catch(e){ btn.disabled = false; if (e.message !== "auth") toast("ทำรายการไม่สำเร็จ: " + e.message); }
+  }));
+  $("#shSaveNote").addEventListener("click", async () => {
+    try { const r = await api("edit_note", {id, note: $("#shNote").value}); const i = data.bookings.findIndex(x => x.id === id); data.bookings[i] = r.booking; render(); toast("บันทึกหมายเหตุแล้ว"); }
+    catch(e){ if (e.message !== "auth") toast("บันทึกไม่สำเร็จ: " + e.message); }
+  });
+  if (focusCancel) setTimeout(() => { const c = $("#shBody [data-s='ยกเลิก']"); c && c.focus(); }, 80);
+}
+function openChat(c){
+  const nb = data.bookings.filter(b => b.line_user_id === c.line_user_id);
+  openSheet(`${esc(c.display_name||"ลูกค้า")} <small>แชทล่าสุด ${esc(new Date(c.updated_at).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"}))}</small>`,
+    `${nb.length ? `<div class="sect" style="margin-top:0">คิวของลูกค้าคนนี้</div>${nb.map(b => `<div class="meta" style="margin-bottom:6px">#${b.id} · ${esc(thDay(b.booking_date))} ${esc(b.booking_time)} · ${esc(b.service)} · <span class="pill p-${stCls(b.status)}">${esc(b.status)}</span></div>`).join("")}` : ""}
+     <div class="sect">ข้อความทั้งหมด</div>${bubbles(c.history||[])}
+     <p class="meta" style="margin-top:14px">ตอบลูกค้าได้ที่แอป LINE Official Account ของร้าน</p>`);
+}
+
+/* add booking */
+$("#fab").addEventListener("click", () => {
+  const today = data ? data.today : new Date().toISOString().slice(0,10);
+  const times = []; for (let h = 9; h <= 20; h++) for (const m of ["00","30"]) if (!(h === 20 && m === "30")) times.push(`${String(h).padStart(2,"0")}:${m}`);
+  openSheet("เพิ่มคิว <small>ลูกค้า walk-in หรือโทรมาจอง</small>", `
+    <form id="addForm">
+      <label class="field"><span>ชื่อเล่นลูกค้า *</span><input name="nickname" required maxlength="60" autocomplete="off"></label>
+      <label class="field"><span>เบอร์โทร</span><input name="phone" inputmode="tel" maxlength="30" autocomplete="off"></label>
+      <label class="field"><span>บริการ *</span><input name="service" required maxlength="200" list="svcList" placeholder="เช่น ทาสีเจลมือ + เพ้นท์ 2 เล็บ"></label>
+      <datalist id="svcList"><option>ทาสีเจลมือ</option><option>ทาสีเจลเท้า</option><option>ทาสีเจลมือ + เท้า</option><option>ต่อเล็บ PVC + สีเจล</option><option>ต่อเล็บเจล + ทาสีพื้น</option><option>สปามือ</option><option>สปาเท้า</option><option>ถอดเจล</option></datalist>
+      <div class="row2">
+        <label class="field"><span>วันที่ *</span><input type="date" name="booking_date" required value="${today}" min="${today}"></label>
+        <label class="field"><span>เวลา *</span><select name="booking_time" required>${times.map(t => `<option>${t}</option>`).join("")}</select></label>
+      </div>
+      <label class="field"><span>ช่องทาง</span><select name="source"><option>หน้าร้าน</option><option>โทรศัพท์</option><option>LINE</option></select></label>
+      <label class="field"><span>หมายเหตุ</span><textarea name="note" rows="2" maxlength="300"></textarea></label>
+      <button class="btn primary" type="submit" style="width:100%;justify-content:center;height:50px">บันทึกคิว</button>
+    </form>`);
+  $("#addForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target).entries());
+    const btn = e.target.querySelector("button[type=submit]"); btn.disabled = true;
+    try { const r = await api("add_booking", f); data.bookings.push(r.booking); seenIds.add(r.booking.id);
+      data.bookings.sort((a,b) => (a.booking_date+a.booking_time).localeCompare(b.booking_date+b.booking_time) || a.id-b.id);
+      closeSheet(); render(); toast(`บันทึกคิว #${r.booking.id} แล้ว ✓`); }
+    catch(err){ btn.disabled = false; if (err.message !== "auth") toast("บันทึกไม่สำเร็จ: " + err.message); }
+  });
+});
+
+/* excel */
+$("#btnXls").addEventListener("click", () => {
+  if (!data) return;
+  if (!window.XLSX){ toast("กำลังโหลดตัวสร้างไฟล์ ลองอีกครั้งในไม่กี่วินาที"); return; }
+  const rows = data.bookings.map(b => ({"เลขคิว":b.id,"วันที่":b.booking_date,"เวลา":b.booking_time,"ชื่อเล่น":b.nickname,"เบอร์โทร":b.phone||"","บริการ":b.service,"หมายเหตุ":b.note||"","สถานะ":b.status,"ช่องทาง":b.source||"LINE","ชื่อ LINE":b.display_name||"","จองเมื่อ":new Date(b.created_at).toLocaleString("th-TH")}));
+  const chats = (data.chats||[]).flatMap(c => (c.history||[]).map(m => ({"ลูกค้า (LINE)":c.display_name||"","ผู้พิมพ์":m.role==="user"?"ลูกค้า":"ร้าน/บอท","ข้อความ":m.content})));
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{"เลขคิว":"ยังไม่มีคิว"}]);
+  ws["!cols"] = [{wch:7},{wch:11},{wch:7},{wch:14},{wch:13},{wch:32},{wch:28},{wch:11},{wch:10},{wch:16},{wch:20}];
+  XLSX.utils.book_append_sheet(wb, ws, "คิวจอง");
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(chats.length ? chats : [{"ข้อความ":"ยังไม่มีแชท"}]), "แชทลูกค้า");
+  XLSX.writeFile(wb, `SugarNail_คิว_${data.today}.xlsx`);
+});
+
+/* toast + chime */
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 3200); }
+function chime(){
+  try { const A = window.AudioContext || window.webkitAudioContext; const ctx = chime.ctx || (chime.ctx = new A());
+    [880, 1320].forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f; o.type = "sine";
+      g.gain.setValueAtTime(0.0001, ctx.currentTime + i*.18); g.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + i*.18 + .02); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i*.18 + .5);
+      o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + i*.18); o.stop(ctx.currentTime + i*.18 + .55); });
+  } catch(e){}
+}
+
+/* boot */
+drawDots();
+try { const saved = localStorage.getItem(KEY) || sessionStorage.getItem(KEY); if (saved){ pin = saved; start(""); api("login").then(j => $("#staffName").textContent = j.name).catch(() => {}); } } catch(e){}
+})();
+</script>
+</body>
+</html>
