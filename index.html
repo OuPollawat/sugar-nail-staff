@@ -165,6 +165,129 @@ main{max-width:1180px;margin:0 auto;padding:22px 18px calc(110px + var(--safe-b)
   .quick{grid-column:1/-1}
   .hello .actions .btn span{display:none}
 }
+/* ---------- section nav ---------- */
+.snav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + var(--safe-b));z-index:35;display:flex;gap:4px;background:rgba(58,29,43,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:6px;border-radius:22px;box-shadow:0 18px 40px -14px rgba(40,18,28,.55)}
+.snav button{position:relative;z-index:1;height:48px;min-width:92px;padding:0 16px;border-radius:17px;color:rgba(255,255,255,.72);font:500 15px Prompt,sans-serif;display:flex;align-items:center;justify-content:center;gap:7px;transition:color .2s}
+.snav button svg{width:20px;height:20px}
+.snav button[aria-current=page]{color:#3a1d2b}
+.snav .ink{position:absolute;z-index:0;top:6px;bottom:6px;border-radius:17px;background:#fff;transition:left .35s cubic-bezier(.3,1.4,.5,1),width .35s cubic-bezier(.3,1.4,.5,1)}
+.has-snav main{padding-bottom:calc(150px + var(--safe-b))}
+.has-snav .fab{bottom:calc(86px + var(--safe-b))}
+.sec{animation:secIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes secIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:520px){.snav button{min-width:0;padding:0 14px}.snav{left:12px;right:12px;transform:none;justify-content:space-between}.snav button{flex:1}}
+
+/* ---------- money ---------- */
+.money-hero{position:relative;overflow:hidden;border-radius:28px;padding:26px 24px;color:#fff;background:linear-gradient(135deg,#3a1d2b 0%,#6b2c49 55%,#d9577f 130%);box-shadow:0 24px 50px -24px rgba(58,29,43,.7);margin-bottom:16px}
+.money-hero .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.35;animation:float 9s ease-in-out infinite}
+.money-hero .b1{width:220px;height:220px;right:-60px;top:-80px;background:radial-gradient(circle,#ffb5cb,transparent 70%)}
+.money-hero .b2{width:160px;height:160px;right:90px;bottom:-90px;background:radial-gradient(circle,#f3d39a,transparent 70%);animation-delay:-4s}
+@keyframes float{50%{transform:translate(-18px,14px) scale(1.08)}}
+.money-hero .lbl{font-size:14px;opacity:.85;position:relative}
+.money-hero .big{font:600 clamp(40px,8vw,64px)/1.05 Prompt,sans-serif;letter-spacing:-.02em;position:relative;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.money-hero .big small{font-size:.42em;font-weight:500;opacity:.8;margin-left:6px}
+.money-hero .sub{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mchip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.delta{font:600 14px Prompt,sans-serif;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.16)}
+.delta.up{color:#b6f5cf}.delta.down{color:#ffc4cf}
+.bigbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.bigbtn{border-radius:22px;padding:18px;text-align:left;background:var(--paper);box-shadow:var(--shadow);display:flex;gap:14px;align-items:center;transition:transform .15s}
+.bigbtn:active{transform:scale(.98)}
+.bigbtn .ic{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;flex:none}
+.bigbtn .ic svg{width:26px;height:26px}
+.bigbtn b{display:block;font:600 17px Prompt,sans-serif}
+.bigbtn span{font-size:13px;color:var(--ink2)}
+.ic.rose{background:var(--rose3);color:var(--rose)}.ic.gold{background:var(--gold2);color:var(--gold)}.ic.green{background:var(--ok2);color:var(--ok)}
+.h3{font:600 18px Prompt,sans-serif;margin:24px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.h3 small{font:400 14px "IBM Plex Sans Thai",sans-serif;color:var(--ink2)}
+.unpaid{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory}
+.up-card{flex:0 0 220px;scroll-snap-align:start;background:var(--paper);border-radius:18px;padding:14px;box-shadow:var(--shadow);text-align:left}
+.up-card .t{font:600 20px Prompt,sans-serif}
+.up-card .n{font:500 15px Prompt,sans-serif;margin-top:2px}
+.up-card .s{font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up-card .qb{margin-top:10px;width:100%;justify-content:center}
+.pay{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow);margin-bottom:8px;animation:rowIn .4s both}
+@keyframes rowIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.pay .mi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px}
+.mi.cash{background:var(--ok2)}.mi.tr{background:#e3ecfb}.mi.card{background:var(--gold2)}
+.pay .amt{font:600 18px Prompt,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.pay .amt small{display:block;font:400 12px "IBM Plex Sans Thai",sans-serif;color:var(--ink2)}
+.pay.void{opacity:.45}.pay.void .amt{text-decoration:line-through}
+.pay .nm{font:500 15px Prompt,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slipbtn{font-size:13px;color:var(--rose);font-weight:600;padding:0;margin-top:2px}
+
+/* form bits */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--mute2);padding:5px;border-radius:16px;margin-bottom:14px}
+.seg button{height:46px;border-radius:12px;font-weight:500;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.amtin{font:600 34px Prompt,sans-serif!important;text-align:center;height:68px!important;letter-spacing:-.01em}
+.quickamt{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}
+.quickamt button{height:34px;padding:0 12px;border-radius:999px;background:var(--rose3);color:var(--rose);font:500 14px Prompt,sans-serif}
+.drop{position:relative;border:2px dashed var(--rose2);border-radius:20px;background:var(--rose3);padding:18px;text-align:center;margin-bottom:14px;cursor:pointer;overflow:hidden}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop svg{width:34px;height:34px;color:var(--rose)}
+.drop b{display:block;font:600 16px Prompt,sans-serif;margin-top:4px}
+.drop span{font-size:13px;color:var(--ink2)}
+.slipview{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start;margin-bottom:14px}
+.slipview img{width:96px;border-radius:12px;box-shadow:var(--shadow)}
+.scan{position:relative;border-radius:12px;overflow:hidden}
+.scan::after{content:"";position:absolute;left:0;right:0;height:30%;background:linear-gradient(180deg,transparent,rgba(217,87,127,.55),transparent);animation:scan 1.3s ease-in-out infinite}
+@keyframes scan{0%{top:-30%}100%{top:100%}}
+.readbox{font-size:14px;border-radius:14px;padding:10px 12px;background:var(--bg)}
+.readbox.ok{background:var(--ok2);color:#1f5e3d}.readbox.warn{background:var(--warn2);color:#7a4b06}
+.shimmer{background:linear-gradient(90deg,var(--mute2) 0%,#fff 50%,var(--mute2) 100%);background-size:200% 100%;animation:shim 1.2s infinite;border-radius:8px;height:12px;margin:6px 0}
+@keyframes shim{to{background-position:-200% 0}}
+.success{text-align:center;padding:30px 10px}
+.success .ring{width:96px;height:96px;margin:0 auto 14px}
+.success .ring circle{fill:none;stroke:var(--ok);stroke-width:5;stroke-dasharray:283;stroke-dashoffset:283;animation:draw .6s .1s forwards}
+.success .ring path{fill:none;stroke:var(--ok);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .35s .6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.success b{font:600 30px Prompt,sans-serif;display:block}
+.slipimg{width:100%;border-radius:16px;box-shadow:var(--shadow)}
+
+/* ---------- finance ---------- */
+.pseg{position:relative;display:inline-grid;grid-template-columns:repeat(4,1fr);background:var(--mute2);padding:5px;border-radius:18px;margin-bottom:16px}
+.pseg button{position:relative;z-index:1;height:42px;min-width:74px;padding:0 14px;border-radius:14px;font-weight:500;color:var(--ink2);transition:color .2s}
+.pseg button[aria-pressed=true]{color:var(--ink)}
+.pseg .ink{position:absolute;top:5px;bottom:5px;border-radius:14px;background:var(--paper);box-shadow:var(--shadow);transition:left .35s cubic-bezier(.3,1.3,.5,1),width .35s cubic-bezier(.3,1.3,.5,1)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+.panel{background:var(--paper);border-radius:24px;padding:18px 18px 16px;box-shadow:var(--shadow)}
+.panel h4{margin:0 0 2px;font:600 16px Prompt,sans-serif}
+.panel .hint{font-size:13px;color:var(--ink2);margin:0 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;position:relative}
+.kpi{background:rgba(255,255,255,.12);border-radius:16px;padding:10px 12px}
+.kpi b{display:block;font:600 20px Prompt,sans-serif;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;opacity:.85}
+.chart{width:100%;height:260px;display:block;overflow:visible}
+.chart .bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .7s cubic-bezier(.2,.9,.25,1.15),fill .2s;cursor:pointer}
+.chart.go .bar{transform:scaleY(1)}
+.chart .bar:hover{filter:brightness(1.08)}
+.chart .area{opacity:0;transition:opacity .8s .3s}
+.chart.go .area{opacity:1}
+.chart .line{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1) .15s}
+.chart.go .line{stroke-dashoffset:0}
+.chart text{font:12px "IBM Plex Sans Thai",sans-serif;fill:var(--ink2)}
+.chart .vl{font:600 11px Prompt,sans-serif;fill:var(--ink);opacity:0;transition:opacity .4s .7s}
+.chart.go .vl{opacity:1}
+.tip{position:fixed;z-index:70;pointer-events:none;background:var(--ink);color:#fff;border-radius:12px;padding:8px 12px;font-size:13px;box-shadow:var(--shadow);opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s}
+.tip.show{opacity:1;transform:none}
+.tip b{font:600 16px Prompt,sans-serif;display:block}
+.donut{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.donut svg{width:150px;height:150px;flex:none}
+.donut circle.seg2{fill:none;stroke-width:22;transition:stroke-dasharray 1s cubic-bezier(.3,.9,.3,1)}
+.legend{flex:1;min-width:140px;display:grid;gap:8px}
+.legend div{display:flex;align-items:center;gap:8px;font-size:14px}
+.legend i{width:12px;height:12px;border-radius:4px;flex:none}
+.legend b{margin-left:auto;font:600 14px Prompt,sans-serif;font-variant-numeric:tabular-nums}
+.rank{display:grid;gap:10px}
+.rank .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px}
+.rank .r b{font:600 14px Prompt,sans-serif;font-variant-numeric:tabular-nums}
+.rank .track{grid-column:1/-1;height:8px;border-radius:8px;background:var(--mute2);overflow:hidden}
+.rank .fill{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--rose),#f08fae);transition:width 1s cubic-bezier(.3,.9,.3,1)}
+.fin-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi b{font-size:16px}.bigbtns{grid-template-columns:1fr}.pseg button{min-width:0;padding:0 10px}}
+
 </style>
 </head>
 <body>
@@ -193,8 +316,15 @@ main{max-width:1180px;margin:0 auto;padding:22px 18px calc(110px + var(--safe-b)
       <button class="iconbtn" id="btnLogout" aria-label="ออกจากระบบ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg></button>
     </div>
   </header>
+  <nav class="snav" id="snav" aria-label="เมนูหลัก">
+    <span class="ink" id="snavInk"></span>
+    <button data-sec="queue" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>คิว</button>
+    <button data-sec="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10.5h19M7 15h3"/></svg>รับเงิน</button>
+    <button data-sec="fin" id="navFin" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>บัญชี</button>
+  </nav>
 
   <main>
+  <section id="secQueue" class="sec">
     <div id="err"></div>
     <div class="hello">
       <div><h2 id="hDate">วันนี้</h2><p id="hSub">คิวลูกค้าจาก LINE และหน้าร้าน</p></div>
@@ -226,6 +356,68 @@ main{max-width:1180px;margin:0 auto;padding:22px 18px calc(110px + var(--safe-b)
       </div>
     </div>
     <div id="view"></div>
+  </section>
+
+  <section id="secPay" class="sec hidden">
+    <div class="money-hero">
+      <span class="blob b1"></span><span class="blob b2"></span>
+      <div class="lbl" id="payHeroLbl">รับเงินวันนี้</div>
+      <div class="big"><span id="payTotal">0</span><small>บาท</small></div>
+      <div class="sub" id="paySplit"></div>
+    </div>
+    <div class="bigbtns">
+      <button class="bigbtn" id="btnScan"><div class="ic rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></div><div><b>บันทึกสลิปโอน</b><span>ถ่ายหรือเลือกรูปสลิป ระบบอ่านยอดให้</span></div></button>
+      <button class="bigbtn" id="btnCash"><div class="ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></svg></div><div><b>รับเงินสด / บัตร</b><span>บันทึกยอดที่รับหน้าร้าน</span></div></button>
+    </div>
+    <div id="unpaidWrap"></div>
+    <div class="h3">รายการรับเงิน <span style="display:flex;gap:6px"><button class="chip" data-pd="0" aria-pressed="true">วันนี้</button><button class="chip" data-pd="1" aria-pressed="false">เมื่อวาน</button></span></div>
+    <div id="payList"></div>
+  </section>
+
+  <section id="secFin" class="sec hidden">
+    <div class="pseg" id="pseg" role="group" aria-label="ช่วงเวลา">
+      <span class="ink"></span>
+      <button data-p="day" aria-pressed="true">วัน</button>
+      <button data-p="week" aria-pressed="false">สัปดาห์</button>
+      <button data-p="month" aria-pressed="false">เดือน</button>
+      <button data-p="year" aria-pressed="false">ปี</button>
+    </div>
+    <div class="money-hero">
+      <span class="blob b1"></span><span class="blob b2"></span>
+      <div class="lbl" id="finLbl">รายได้วันนี้</div>
+      <div class="big"><span id="finTotal">0</span><small>บาท</small></div>
+      <div class="sub"><span class="delta" id="finDelta">–</span><span class="mchip" id="finCmp"></span></div>
+      <div class="kpis">
+        <div class="kpi"><b id="kCount">0</b><span>รายการ</span></div>
+        <div class="kpi"><b id="kAvg">0</b><span>เฉลี่ยต่อบิล</span></div>
+        <div class="kpi"><b id="kBest">–</b><span id="kBestL">ดีที่สุด</span></div>
+      </div>
+    </div>
+    <div class="fgrid">
+      <div class="panel">
+        <h4 id="chartTitle">รายได้รายวัน</h4>
+        <p class="hint">แตะแท่งกราฟเพื่อดูช่วงนั้น</p>
+        <svg class="chart" id="chart" viewBox="0 0 640 260" role="img" aria-label="กราฟรายได้"></svg>
+      </div>
+      <div class="panel">
+        <h4>ช่องทางชำระเงิน</h4>
+        <p class="hint" id="donutHint">ช่วงที่เลือก</p>
+        <div class="donut" id="donut"></div>
+        <h4 style="margin-top:18px">บริการทำเงินสูงสุด</h4>
+        <p class="hint">ช่วงที่เลือก</p>
+        <div class="rank" id="rankSvc"></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h4>ยอดตามพนักงานที่รับเงิน</h4>
+      <p class="hint">ช่วงที่เลือก</p>
+      <div class="rank" id="rankStaff"></div>
+      <div class="fin-actions">
+        <button class="btn" id="finList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>ดูรายการทั้งหมดในช่วงนี้</button>
+        <button class="btn" id="finXls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Excel ช่วงนี้</button>
+      </div>
+    </div>
+  </section>
   </main>
 
   <button class="fab" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>เพิ่มคิว</button>
@@ -237,6 +429,7 @@ main{max-width:1180px;margin:0 auto;padding:22px 18px calc(110px + var(--safe-b)
   <div class="sh-b" id="shBody"></div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
+<div class="tip" id="tip"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -254,7 +447,7 @@ async function api(action, extra = {}){
   const res = await fetch(API, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({pin, action, ...extra})});
   let j = {}; try { j = await res.json(); } catch(e){}
   if (res.status === 401){ logout("PIN หมดสิทธิ์ใช้งาน กรุณาเข้าสู่ระบบใหม่"); throw new Error("auth"); }
-  if (!res.ok) throw new Error(j.error || ("HTTP " + res.status));
+  if (!res.ok){ const er = new Error(j.error || ("HTTP " + res.status)); er.status = res.status; throw er; }
   return j;
 }
 
@@ -287,7 +480,7 @@ async function tryLogin(auto){
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || "เข้าสู่ระบบไม่ได้");
     try { ($("#remember").checked ? localStorage : sessionStorage).setItem(KEY, pin); } catch(e){}
-    entry = ""; drawDots(); start(j.name);
+    entry = ""; drawDots(); start(j.name, j.role);
   } catch(e){ entry = ""; drawDots(true); $("#lerr").textContent = e.message === "Failed to fetch" ? "เชื่อมต่ออินเทอร์เน็ตไม่ได้" : e.message; }
 }
 function logout(msg){
@@ -299,14 +492,16 @@ function logout(msg){
 $("#btnLogout").addEventListener("click", () => logout());
 
 /* ---------- app ---------- */
-function start(name){
+function start(name, role){
   $("#staffName").textContent = name || "พนักงาน";
+  setRole(role); showSec("queue");
   $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
   load(); clearInterval(timer); timer = setInterval(load, 30000);
 }
 async function load(){
   try {
-    const j = await api("data");
+    const [j] = await Promise.all([api("data"), loadPayments(true)]);
+    if (j.role) setRole(j.role);
     const pendingNew = seenIds ? j.bookings.filter(b => !seenIds.has(b.id) && b.status === ST.wait) : [];
     seenIds = new Set(j.bookings.map(b => b.id));
     data = j; $("#err").innerHTML = "";
@@ -369,7 +564,8 @@ function card(b, isNow){
   const src = b.source && b.source !== "LINE" ? `<span class="pill p-src">${esc(b.source)}</span>` : "";
   let q = "";
   if (b.status === ST.wait) q = `<button class="qb ok" data-act="ok" data-id="${b.id}">✓ ยืนยันคิว</button><button class="qb no" data-act="cancel" data-id="${b.id}">ไม่รับ</button>`;
-  else if (b.status === ST.ok) q = `<button class="qb done" data-act="done" data-id="${b.id}">ทำเสร็จแล้ว</button>`;
+  else if (b.status === ST.ok) q = `<button class="qb ok" data-act="pay" data-id="${b.id}">฿ รับเงิน</button><button class="qb done" data-act="done" data-id="${b.id}">ทำเสร็จแล้ว</button>`;
+  if (b.status === ST.done && !paidBooking(b.id)) q = `<button class="qb ok" data-act="pay" data-id="${b.id}">฿ รับเงิน</button>`;
   if (tel && b.status !== ST.cancel) q += `<a class="qb tel" href="tel:${esc(tel)}" data-stop="1">โทร</a>`;
   return `<article class="card s-${c}${isNow?" now":""}" data-open="${b.id}" tabindex="0" aria-label="คิว ${esc(b.nickname)} เวลา ${esc(b.booking_time)}">
     <div class="time">${esc(b.booking_time)}<small>#${b.id}</small></div>
@@ -423,6 +619,7 @@ async function quickAct(id, act){
     if (act === "ok") await setStatus(id, ST.ok, canLine);
     else if (act === "done") await setStatus(id, ST.done, false);
     else if (act === "cancel") openBooking(id, true);
+    else if (act === "pay") openPayForm({booking: b});
   } catch(e){ if (e.message !== "auth") toast("ทำรายการไม่สำเร็จ: " + e.message); }
 }
 
@@ -447,6 +644,7 @@ function openBooking(id, focusCancel){
   const acts = [];
   if (b.status !== ST.ok && b.status !== ST.done) acts.push(`<button class="qb ok" data-s="${ST.ok}">✓ ยืนยันคิว</button>`);
   if (b.status !== ST.done && b.status !== ST.cancel) acts.push(`<button class="qb done" data-s="${ST.done}">ทำเสร็จแล้ว</button>`);
+  if (b.status !== ST.cancel && !paidBooking(b.id)) acts.push(`<button class="qb ok" data-pay="1">฿ รับเงิน</button>`);
   if (b.status !== ST.cancel) acts.push(`<button class="qb no" data-s="${ST.cancel}">ยกเลิกคิว</button>`);
   if (b.status === ST.cancel || b.status === ST.done) acts.push(`<button class="qb" data-s="${ST.wait}">กลับเป็นรอยืนยัน</button>`);
   openSheet(`${esc(b.nickname)} <small>คิว #${b.id} · ${esc(thDay(b.booking_date))} ${esc(b.booking_time)} น.</small>`, `
@@ -469,6 +667,7 @@ function openBooking(id, focusCancel){
     try { await setStatus(id, btn.dataset.s, !!($("#shNotify") && $("#shNotify").checked)); closeSheet(); }
     catch(e){ btn.disabled = false; if (e.message !== "auth") toast("ทำรายการไม่สำเร็จ: " + e.message); }
   }));
+  const pb = $("#shBody [data-pay]"); if (pb) pb.addEventListener("click", () => openPayForm({booking: b}));
   $("#shSaveNote").addEventListener("click", async () => {
     try { const r = await api("edit_note", {id, note: $("#shNote").value}); const i = data.bookings.findIndex(x => x.id === id); data.bookings[i] = r.booking; render(); toast("บันทึกหมายเหตุแล้ว"); }
     catch(e){ if (e.message !== "auth") toast("บันทึกไม่สำเร็จ: " + e.message); }
@@ -536,9 +735,391 @@ function chime(){
   } catch(e){}
 }
 
+/* ---------- sections & role ---------- */
+let role = "staff", sec = "queue";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const bkk = (off = 0) => new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Bangkok"}).format(new Date(Date.now() + off*86400000));
+const dkey = iso => new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Bangkok"}).format(new Date(iso));
+const money = n => Number(n||0).toLocaleString("th-TH",{maximumFractionDigits:2});
+const hm = iso => new Date(iso).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Bangkok"});
+function setRole(r){
+  role = r || "staff";
+  $("#navFin").classList.toggle("hidden", role !== "owner");
+  document.body.classList.add("has-snav");
+  if (role !== "owner" && sec === "fin") showSec("queue");
+  requestAnimationFrame(moveInk);
+}
+function moveInk(){
+  const b = $(`#snav button[data-sec="${sec}"]`), ink = $("#snavInk");
+  if (!b || !b.offsetWidth) return;
+  ink.style.left = b.offsetLeft + "px"; ink.style.width = b.offsetWidth + "px";
+}
+window.addEventListener("resize", () => { moveInk(); movePInk(); });
+document.querySelectorAll("#snav button").forEach(b => b.addEventListener("click", () => showSec(b.dataset.sec)));
+function showSec(s){
+  if (s === "fin" && role !== "owner") return;
+  sec = s;
+  document.querySelectorAll("#snav button").forEach(b => { if (b.dataset.sec === s) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  [["queue","#secQueue"],["pay","#secPay"],["fin","#secFin"]].forEach(([k, id]) => {
+    const el = $(id); const on = k === s;
+    el.classList.toggle("hidden", !on);
+    if (on){ el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; }
+  });
+  $("#fab").classList.toggle("hidden", s !== "queue");
+  moveInk(); window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
+  if (s === "pay") renderPay(true);
+  if (s === "fin") loadFinance();
+}
+
+function countUp(el, to){
+  const from = Number(el.dataset.v || 0); el.dataset.v = to;
+  if (reduce || from === to){ el.textContent = money(to); return; }
+  const t0 = performance.now(), dur = 900;
+  const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = money(Math.round((from + (to - from) * e) * 100) / 100); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* ---------- payments ---------- */
+let payments = [], payDay = 0;
+const paidBooking = id => payments.some(p => p.booking_id === id && !p.voided);
+const MI = {"เงินสด":["cash","💵"],"โอน/พร้อมเพย์":["tr","📱"],"บัตร":["card","💳"]};
+async function loadPayments(silent){
+  try { const r = await api("payments", {from: bkk(-1), to: bkk(0)}); payments = r.payments || []; if (sec === "pay") renderPay(); }
+  catch(e){ if (!silent && e.message !== "auth") toast("โหลดรายการรับเงินไม่สำเร็จ"); }
+}
+document.querySelectorAll("[data-pd]").forEach(c => c.addEventListener("click", () => {
+  payDay = Number(c.dataset.pd); document.querySelectorAll("[data-pd]").forEach(x => x.setAttribute("aria-pressed", x === c)); renderPay(true);
+}));
+function renderPay(animate){
+  const day = bkk(-payDay);
+  const list = payments.filter(p => dkey(p.paid_at) === day);
+  const live = list.filter(p => !p.voided);
+  const total = live.reduce((s, p) => s + Number(p.amount), 0);
+  $("#payHeroLbl").textContent = payDay ? "รับเงินเมื่อวาน" : "รับเงินวันนี้";
+  if (animate) $("#payTotal").dataset.v = 0;
+  countUp($("#payTotal"), total);
+  const by = m => live.filter(p => p.method === m).reduce((s, p) => s + Number(p.amount), 0);
+  $("#paySplit").innerHTML = `<span class="mchip">${live.length} รายการ</span>` + Object.keys(MI).map(m => by(m) ? `<span class="mchip">${MI[m][1]} ${m === "โอน/พร้อมเพย์" ? "โอน" : m} ${money(by(m))}</span>` : "").join("");
+  // unpaid bookings today
+  let up = [];
+  if (!payDay && data) up = data.bookings.filter(b => b.booking_date === data.today && (b.status === ST.ok || b.status === ST.done) && !paidBooking(b.id));
+  $("#unpaidWrap").innerHTML = up.length ? `<div class="h3">คิววันนี้ที่ยังไม่ได้รับเงิน <small>${up.length} คิว</small></div><div class="unpaid">${up.map(b => `
+    <div class="up-card"><div class="t">${esc(b.booking_time)}</div><div class="n">${esc(b.nickname)}</div><div class="s">${esc(b.service)}</div><button class="qb ok" data-upay="${b.id}">฿ รับเงิน</button></div>`).join("")}</div>` : "";
+  $("#payList").innerHTML = list.length ? list.map((p, i) => `
+    <div class="pay${p.voided ? " void" : ""}" style="animation-delay:${Math.min(i, 12) * 40}ms" data-pid="${p.id}" tabindex="0" role="button">
+      <div class="mi ${MI[p.method]?.[0] || "cash"}">${MI[p.method]?.[1] || "฿"}</div>
+      <div><div class="nm">${esc(p.customer_name || p.sender_name || "ลูกค้า")}${p.voided ? " · ยกเลิกแล้ว" : ""}</div>
+        <div class="meta" style="margin:0">${hm(p.paid_at)} · ${esc(p.method)}${p.service ? " · " + esc(p.service) : ""}</div>
+        ${p.has_slip ? `<button class="slipbtn" data-slip="${p.id}">ดูสลิป</button>` : ""}</div>
+      <div class="amt">${money(p.amount)}<small>${esc(p.staff_name || "")}</small></div>
+    </div>`).join("") : `<div class="empty"><b>ยังไม่มีรายการ</b>${payDay ? "เมื่อวานไม่มีการบันทึกรับเงิน" : "กด “บันทึกสลิปโอน” หรือ “รับเงินสด / บัตร” เพื่อเริ่ม"}</div>`;
+}
+$("#secPay").addEventListener("click", e => {
+  const s = e.target.closest("[data-slip]"); if (s){ e.stopPropagation(); return showSlip(Number(s.dataset.slip)); }
+  const u = e.target.closest("[data-upay]"); if (u){ const b = data.bookings.find(x => x.id === Number(u.dataset.upay)); return openPayForm({booking: b}); }
+  const r = e.target.closest("[data-pid]"); if (r){ const p = payments.find(x => x.id === Number(r.dataset.pid)); if (p) openPayment(p); }
+});
+$("#btnScan").addEventListener("click", () => openPayForm({method: "โอน/พร้อมเพย์", pick: true}));
+$("#btnCash").addEventListener("click", () => openPayForm({method: "เงินสด"}));
+
+async function showSlip(id){
+  openSheet(`สลิป <small>รายการ #${id}</small>`, `<div class="shimmer" style="height:320px;border-radius:16px"></div>`);
+  try { const r = await api("slip_url", {id}); $("#shBody").innerHTML = `<img class="slipimg" src="${esc(r.url)}" alt="รูปสลิปรายการ ${id}">`; }
+  catch(e){ $("#shBody").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+function openPayment(p){
+  openSheet(`${money(p.amount)} บาท <small>รายการ #${p.id} · ${esc(new Date(p.paid_at).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"}))}</small>`, `
+    <dl class="kv">
+      <dt>วิธีชำระ</dt><dd>${esc(p.method)}</dd>
+      <dt>ลูกค้า</dt><dd>${esc(p.customer_name || "-")}</dd>
+      <dt>บริการ</dt><dd>${esc(p.service || "-")}</dd>
+      ${p.sender_name ? `<dt>ผู้โอน</dt><dd>${esc(p.sender_name)}${p.bank ? " · " + esc(p.bank) : ""}</dd>` : ""}
+      ${p.slip_ref ? `<dt>เลขอ้างอิง</dt><dd>${esc(p.slip_ref)}</dd>` : ""}
+      ${p.booking_id ? `<dt>คิว</dt><dd>#${p.booking_id}</dd>` : ""}
+      <dt>รับโดย</dt><dd>${esc(p.staff_name || "-")}</dd>
+      ${p.note ? `<dt>หมายเหตุ</dt><dd>${esc(p.note)}</dd>` : ""}
+      ${p.voided ? `<dt>สถานะ</dt><dd><span class="pill p-cancel">ยกเลิกแล้ว</span> ${esc(p.void_reason || "")}</dd>` : ""}
+    </dl>
+    ${p.has_slip ? `<button class="btn" id="pvSlip" style="width:100%;justify-content:center;margin-bottom:10px">ดูรูปสลิป</button>` : ""}
+    ${role === "owner" && !p.voided ? `<div class="sect">ยกเลิกรายการ (เฉพาะเจ้าของร้าน)</div>
+      <label class="field"><span>เหตุผล</span><input id="pvReason" maxlength="200" placeholder="เช่น บันทึกซ้ำ ยอดผิด"></label>
+      <button class="qb no" id="pvVoid" style="width:100%;justify-content:center;height:46px">ยกเลิกรายการนี้</button>` : ""}`);
+  const s = $("#pvSlip"); if (s) s.addEventListener("click", () => showSlip(p.id));
+  const v = $("#pvVoid"); if (v) v.addEventListener("click", async () => {
+    v.disabled = true;
+    try { await api("void_payment", {id: p.id, reason: $("#pvReason").value}); toast("ยกเลิกรายการแล้ว"); closeSheet(); await loadPayments(); renderPay(); if (sec === "fin") loadFinance(); }
+    catch(e){ v.disabled = false; if (e.message !== "auth") toast(e.message); }
+  });
+}
+
+function compress(file, max = 1400){
+  return new Promise((resolve, reject) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      const dataUrl = c.toDataURL("image/jpeg", .82); resolve({dataUrl, b64: dataUrl.split(",")[1]});
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("เปิดรูปไม่ได้")); };
+    img.src = url;
+  });
+}
+function localDT(d = new Date()){ const p = n => String(n).padStart(2,"0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; }
+
+function openPayForm({booking = null, method = "เงินสด", pick = false} = {}){
+  let slipB64 = "", m = method;
+  const todays = data ? data.bookings.filter(b => b.booking_date === data.today && b.status !== ST.cancel && !paidBooking(b.id)) : [];
+  openSheet(`รับเงิน <small>${booking ? `คิว #${booking.id} · ${esc(booking.nickname)}` : "บันทึกรายการรับเงิน"}</small>`, `
+    <form id="payForm" autocomplete="off">
+      <div class="seg" id="mseg">
+        <button type="button" data-m="เงินสด">💵 เงินสด</button>
+        <button type="button" data-m="โอน/พร้อมเพย์">📱 โอน</button>
+        <button type="button" data-m="บัตร">💳 บัตร</button>
+      </div>
+      <div id="slipZone"></div>
+      <label class="field"><span>ยอดเงิน (บาท) *</span><input class="amtin" name="amount" id="pfAmt" inputmode="decimal" required placeholder="0"></label>
+      <div class="quickamt">${[200,250,300,450,499,550,700].map(v => `<button type="button" data-amt="${v}">${v}</button>`).join("")}</div>
+      ${!booking && todays.length ? `<label class="field"><span>ผูกกับคิววันนี้</span><select name="booking_id" id="pfBk"><option value="">— ไม่ผูกคิว —</option>${todays.map(b => `<option value="${b.id}">${esc(b.booking_time)} · ${esc(b.nickname)} · ${esc(b.service)}</option>`).join("")}</select></label>` : ""}
+      <div class="row2">
+        <label class="field"><span>ชื่อลูกค้า</span><input name="customer_name" id="pfName" maxlength="60" value="${esc(booking?.nickname || "")}"></label>
+        <label class="field"><span>เวลาที่รับเงิน</span><input type="datetime-local" name="paid_at" id="pfAt" value="${localDT()}"></label>
+      </div>
+      <label class="field"><span>บริการ</span><input name="service" id="pfSvc" maxlength="200" list="svcList2" value="${esc(booking?.service || "")}"></label>
+      <datalist id="svcList2"><option>ทาสีเจลมือ</option><option>ทาสีเจลเท้า</option><option>ทาสีเจลมือ + เท้า</option><option>ต่อเล็บ PVC + สีเจล</option><option>ต่อเล็บเจล + ทาสีพื้น</option><option>สปามือ</option><option>สปาเท้า</option><option>ถอดเจล</option></datalist>
+      <label class="field"><span>หมายเหตุ</span><input name="note" maxlength="300"></label>
+      ${booking && booking.status !== ST.done ? `<label class="notify"><input type="checkbox" id="pfDone" checked> ปิดคิวนี้เป็น “เสร็จแล้ว” ด้วย</label>` : ""}
+      <div id="pfErr"></div>
+      <button class="btn primary" type="submit" style="width:100%;justify-content:center;height:54px;font-size:17px">บันทึกรับเงิน</button>
+    </form>`);
+  const zone = $("#slipZone");
+  const setM = v => {
+    m = v; document.querySelectorAll("#mseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === v));
+    if (v === "โอน/พร้อมเพย์"){ if (!zone.dataset.on){ zone.dataset.on = 1; drawDrop(); } } else { zone.dataset.on = ""; zone.innerHTML = ""; slipB64 = ""; }
+  };
+  const drawDrop = () => {
+    zone.innerHTML = `<label class="drop"><input type="file" accept="image/*" id="pfFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg><b>แนบรูปสลิป</b><span>ถ่ายรูปหรือเลือกจากอัลบั้ม ระบบจะอ่านยอดเงินให้อัตโนมัติ</span></label>
+      <div class="sect" style="margin:0 0 8px">ข้อมูลจากสลิป</div>
+      <div class="row2"><label class="field"><span>ชื่อผู้โอน</span><input name="sender_name" id="pfSender" maxlength="80"></label><label class="field"><span>ธนาคาร</span><input name="bank" id="pfBank" maxlength="60"></label></div>
+      <label class="field"><span>เลขอ้างอิงในสลิป (กันบันทึกซ้ำ)</span><input name="slip_ref" id="pfRef" maxlength="60"></label>`;
+    $("#pfFile").addEventListener("change", onFile);
+  };
+  async function onFile(e){
+    const f = e.target.files[0]; if (!f) return;
+    let c; try { c = await compress(f); } catch(err){ toast(err.message); return; }
+    slipB64 = c.b64;
+    const drop = zone.querySelector(".drop");
+    drop.outerHTML = `<div class="slipview"><div class="scan" id="pfScan"><img src="${c.dataUrl}" alt="ตัวอย่างสลิป"></div><div><div class="readbox" id="pfRead"><b>กำลังอ่านสลิป…</b><div class="shimmer"></div><div class="shimmer" style="width:70%"></div></div><button type="button" class="slipbtn" id="pfRe" style="margin-top:8px">เปลี่ยนรูป</button></div></div>`;
+    $("#pfRe").addEventListener("click", () => { slipB64 = ""; drawDrop(); });
+    try {
+      const r = await api("read_slip", {image: c.b64, media_type: "image/jpeg"});
+      const s = r.slip || {};
+      $("#pfScan")?.classList.remove("scan");
+      const warn = [];
+      if (s.is_slip === false) warn.push("รูปนี้อาจไม่ใช่สลิปโอนเงิน");
+      if (s.amount){ $("#pfAmt").value = s.amount; }
+      if (s.sender_name) $("#pfSender").value = s.sender_name;
+      if (s.bank) $("#pfBank").value = s.bank;
+      if (s.ref) $("#pfRef").value = s.ref;
+      if (s.date && s.time && /^\d{4}-\d{2}-\d{2}$/.test(s.date) && /^\d{1,2}:\d{2}$/.test(s.time)) {
+        $("#pfAt").value = `${s.date}T${s.time.padStart(5,"0")}`;
+        if (s.date !== bkk(0)) warn.push(`สลิปลงวันที่ ${new Date(s.date + "T00:00").toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"})} ไม่ใช่วันนี้`);
+      }
+      if (!$("#pfName").value && s.sender_name) $("#pfName").value = s.sender_name;
+      const rb = $("#pfRead");
+      rb.className = "readbox " + (warn.length ? "warn" : "ok");
+      rb.innerHTML = s.amount ? `<b>อ่านได้ ${money(s.amount)} บาท</b>${s.receiver_name ? `<div>โอนเข้า: ${esc(s.receiver_name)}</div>` : ""}${warn.map(w => `<div>⚠️ ${esc(w)}</div>`).join("")}<div style="opacity:.75">ตรวจยอดให้ตรงกับสลิปก่อนบันทึก</div>` : `<b>อ่านยอดไม่ได้</b>กรอกยอดเงินเองได้เลย`;
+    } catch(err){
+      $("#pfScan")?.classList.remove("scan");
+      const rb = $("#pfRead"); if (rb){ rb.className = "readbox warn"; rb.innerHTML = `<b>อ่านสลิปอัตโนมัติไม่ได้</b>กรอกยอดเงินเองได้เลย`; }
+    }
+  }
+  document.querySelectorAll("#mseg button").forEach(b => b.addEventListener("click", () => setM(b.dataset.m)));
+  document.querySelectorAll("[data-amt]").forEach(b => b.addEventListener("click", () => { $("#pfAmt").value = b.dataset.amt; }));
+  const bk = $("#pfBk"); if (bk) bk.addEventListener("change", () => { const b = data.bookings.find(x => x.id === Number(bk.value)); if (b){ $("#pfName").value = b.nickname; $("#pfSvc").value = b.service; } });
+  setM(m);
+  if (pick) setTimeout(() => $("#pfFile")?.click(), 250);
+  $("#payForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target).entries());
+    const amount = Number(String(f.amount).replace(/[, ]/g, ""));
+    if (!(amount > 0)){ $("#pfErr").innerHTML = `<div class="err">กรอกยอดเงินให้ถูกต้อง</div>`; return; }
+    const btn = e.target.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "กำลังบันทึก…";
+    const bid = booking ? booking.id : (f.booking_id ? Number(f.booking_id) : null);
+    try {
+      const r = await api("add_payment", {
+        amount, method: m, booking_id: bid, customer_name: f.customer_name, service: f.service, note: f.note,
+        paid_at: f.paid_at ? new Date(f.paid_at).toISOString() : "", slip: slipB64 || "",
+        sender_name: f.sender_name || "", bank: f.bank || "", slip_ref: f.slip_ref || "",
+        mark_done: !!($("#pfDone") && $("#pfDone").checked),
+      });
+      payments.unshift({...r.payment, has_slip: !!slipB64});
+      $("#shBody").innerHTML = `<div class="success"><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-29"/></svg><b>${money(amount)} บาท</b><div class="meta">บันทึกรับเงินแล้ว · ${esc(m)}</div></div>`;
+      chime();
+      setTimeout(() => { closeSheet(); renderPay(); load(); }, 1500);
+    } catch(err){
+      btn.disabled = false; btn.textContent = "บันทึกรับเงิน";
+      if (err.message !== "auth") $("#pfErr").innerHTML = `<div class="err">${esc(err.message)}</div>`;
+    }
+  });
+}
+
+/* ---------- finance ---------- */
+let fin = null, period = "day", selKey = null;
+const COLORS = {"เงินสด":"#2f8a5b","โอน/พร้อมเพย์":"#4a7bd0","บัตร":"#b98a43"};
+const ud = s => { const [y,m,d] = s.split("-").map(Number); return new Date(Date.UTC(y, m-1, d)); };
+const fmt = dt => dt.toISOString().slice(0,10);
+const addD = (s, n) => { const d = ud(s); d.setUTCDate(d.getUTCDate() + n); return fmt(d); };
+const weekOf = s => { const d = ud(s); const dow = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - dow); return fmt(d); };
+const keyOf = (p, per) => { const d = dkey(p.paid_at); return per === "day" ? d : per === "week" ? weekOf(d) : per === "month" ? d.slice(0,7) : d.slice(0,4); };
+const prevKey = (k, per) => {
+  if (per === "day") return addD(k, -1); if (per === "week") return addD(k, -7);
+  if (per === "month"){ let [y, m] = k.split("-").map(Number); m--; if (!m){ m = 12; y--; } return `${y}-${String(m).padStart(2,"0")}`; }
+  return String(Number(k) - 1);
+};
+const curKey = per => keyOf({paid_at: new Date().toISOString()}, per);
+const thM = (m, len = "short") => new Date(Date.UTC(2020, m-1, 15)).toLocaleDateString("th-TH",{month:len, timeZone:"UTC"});
+function keyLabel(k, per, long){
+  if (per === "day"){ const d = ud(k); return long ? d.toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}) : String(d.getUTCDate()); }
+  if (per === "week"){ const a = ud(k), b = ud(addD(k, 6)); const f = d => `${d.getUTCDate()} ${thM(d.getUTCMonth()+1)}`; return long ? `${f(a)} – ${f(b)}` : f(a); }
+  if (per === "month"){ const [y, m] = k.split("-").map(Number); return long ? `${thM(m,"long")} ${y + 543}` : thM(m); }
+  return String(Number(k) + 543);
+}
+function series(per){
+  const n = per === "day" ? 14 : per === "week" ? 12 : per === "month" ? 12 : 0;
+  const keys = []; let k = curKey(per);
+  if (per === "year"){ const ys = new Set((fin?.payments||[]).map(p => keyOf(p, "year"))); ys.add(k); const min = Math.min(...[...ys].map(Number), Number(k) - 2); for (let y = min; y <= Number(k); y++) keys.push(String(y)); return keys; }
+  for (let i = 0; i < n; i++){ keys.unshift(k); k = prevKey(k, per); }
+  return keys;
+}
+function sums(per){ const map = {}; for (const p of fin.payments){ const k = keyOf(p, per); (map[k] ||= {t:0, c:0}); map[k].t += p.amount; map[k].c++; } return map; }
+
+async function loadFinance(){
+  if (!fin) $("#chart").innerHTML = `<text x="320" y="130" text-anchor="middle">กำลังโหลด…</text>`;
+  try { fin = await api("finance"); renderFin(true); }
+  catch(e){ if (e.message !== "auth") $("#chart").innerHTML = `<text x="320" y="130" text-anchor="middle">${esc(e.message)}</text>`; }
+}
+function movePInk(){
+  const b = $(`#pseg button[data-p="${period}"]`), ink = $("#pseg .ink");
+  if (!b || !b.offsetWidth) return; ink.style.left = b.offsetLeft + "px"; ink.style.width = b.offsetWidth + "px";
+}
+document.querySelectorAll("#pseg button").forEach(b => b.addEventListener("click", () => {
+  period = b.dataset.p; selKey = null;
+  document.querySelectorAll("#pseg button").forEach(x => x.setAttribute("aria-pressed", x === b)); movePInk();
+  if (fin) renderFin(true);
+}));
+
+function renderFin(replay){
+  movePInk();
+  const keys = series(period), S = sums(period);
+  if (!selKey || !keys.includes(selKey)) selKey = keys[keys.length - 1];
+  const cur = S[selKey] || {t:0, c:0}, pk = prevKey(selKey, period), prev = S[pk] || {t:0, c:0};
+  const isNow = selKey === curKey(period);
+  const word = {day:["วันนี้","เมื่อวาน"], week:["สัปดาห์นี้","สัปดาห์ก่อน"], month:["เดือนนี้","เดือนก่อน"], year:["ปีนี้","ปีก่อน"]}[period];
+  $("#finLbl").textContent = isNow ? `รายได้${word[0]}` : `รายได้ ${keyLabel(selKey, period, true)}`;
+  if (replay) $("#finTotal").dataset.v = 0;
+  countUp($("#finTotal"), Math.round(cur.t * 100) / 100);
+  const d = $("#finDelta");
+  if (prev.t > 0){ const pct = Math.round((cur.t - prev.t) / prev.t * 100); d.className = "delta " + (pct >= 0 ? "up" : "down"); d.textContent = `${pct >= 0 ? "▲" : "▼"} ${Math.abs(pct)}%`; }
+  else { d.className = "delta"; d.textContent = cur.t ? "ใหม่ ✨" : "–"; }
+  $("#finCmp").textContent = `${isNow ? word[1] : "ช่วงก่อนหน้า"} ${money(prev.t)} บาท`;
+  $("#kCount").textContent = cur.c.toLocaleString("th-TH");
+  $("#kAvg").textContent = cur.c ? money(Math.round(cur.t / cur.c)) : "0";
+  let best = null; for (const k of keys) if (S[k] && (!best || S[k].t > S[best].t)) best = k;
+  $("#kBest").textContent = best ? money(S[best].t) : "–";
+  $("#kBestL").textContent = best ? `สูงสุด: ${keyLabel(best, period, false)}${period === "day" ? " " + thM(ud(best).getUTCMonth()+1) : ""}` : "ยังไม่มีข้อมูล";
+  $("#chartTitle").textContent = {day:"รายได้ 14 วันล่าสุด", week:"รายได้ 12 สัปดาห์ล่าสุด", month:"รายได้ 12 เดือนล่าสุด", year:"รายได้รายปี"}[period];
+  drawChart(keys, S, replay);
+  const rows = fin.payments.filter(p => keyOf(p, period) === selKey);
+  const hint = keyLabel(selKey, period, true);
+  $("#donutHint").textContent = hint;
+  drawDonut(rows);
+  drawRank("#rankSvc", rows, p => p.service || "ไม่ระบุบริการ", 5);
+  drawRank("#rankStaff", rows, p => p.staff_name || "ไม่ระบุ", 8);
+}
+function niceMax(v){ if (v <= 0) return 1000; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
+function drawChart(keys, S, replay){
+  const svg = $("#chart"), W = 640, H = 260, L = 46, R = 8, T = 22, B = 30;
+  const vals = keys.map(k => S[k]?.t || 0), max = niceMax(Math.max(...vals) * 1.08);
+  const bw = (W - L - R) / keys.length, gap = Math.min(14, bw * .28), y = v => T + (H - T - B) * (1 - v / max);
+  let h = `<defs><linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3a9c0"/><stop offset="1" stop-color="#f8d3df"/></linearGradient><linearGradient id="gSel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2668f"/><stop offset="1" stop-color="#c94671"/></linearGradient></defs>`;
+  for (let i = 0; i <= 4; i++){ const v = max * i / 4, yy = y(v); h += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="#efdfe3" stroke-dasharray="${i ? "3 4" : "0"}"/><text x="${L - 8}" y="${yy + 4}" text-anchor="end">${v >= 1000 ? (v/1000).toLocaleString("th-TH",{maximumFractionDigits:1}) + "k" : v}</text>`; }
+  keys.forEach((k, i) => {
+    const v = vals[i], x = L + i * bw + gap / 2, w = bw - gap, yy = y(v), hh = Math.max(v ? 3 : 0, H - B - yy), sel = k === selKey;
+    h += `<rect class="bar" data-k="${k}" x="${x}" y="${H - B - hh}" width="${w}" height="${hh}" rx="${Math.min(8, w/2)}" fill="url(#${sel ? "gSel" : "gBar"})" style="transition-delay:${replay ? i * 40 : 0}ms"/>`;
+    h += `<rect data-k="${k}" x="${L + i * bw}" y="${T}" width="${bw}" height="${H - T - B}" fill="transparent" class="hit"/>`;
+    const show = keys.length <= 14 || i % 2 === keys.length % 2 || sel;
+    if (show) h += `<text x="${x + w/2}" y="${H - 10}" text-anchor="middle" style="${sel ? "fill:#3a1d2b;font-weight:600" : ""}">${esc(keyLabel(k, period, false))}</text>`;
+    if (sel && v) h += `<text class="vl" x="${x + w/2}" y="${H - B - hh - 7}" text-anchor="middle">${money(Math.round(v))}</text>`;
+  });
+  if (!vals.some(v => v)) h += `<text x="${(W + L)/2}" y="${H/2}" text-anchor="middle" style="font-size:14px">ยังไม่มีรายการรับเงินในช่วงนี้ — เริ่มบันทึกที่เมนู “รับเงิน”</text>`;
+  svg.innerHTML = h;
+  if (replay){ svg.classList.remove("go"); void svg.getBoundingClientRect(); requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.add("go"))); }
+  else svg.classList.add("go");
+}
+const tip = $("#tip");
+$("#chart").addEventListener("pointermove", e => {
+  const r = e.target.closest("[data-k]"); if (!r || !fin){ tip.classList.remove("show"); return; }
+  const k = r.dataset.k, s = sums(period)[k] || {t:0, c:0};
+  tip.innerHTML = `<b>${money(s.t)} บาท</b>${esc(keyLabel(k, period, true))} · ${s.c} รายการ`;
+  tip.style.left = Math.min(innerWidth - 220, e.clientX + 12) + "px"; tip.style.top = (e.clientY - 64) + "px"; tip.classList.add("show");
+});
+$("#chart").addEventListener("pointerleave", () => tip.classList.remove("show"));
+$("#chart").addEventListener("click", e => { const r = e.target.closest("[data-k]"); if (!r) return; selKey = r.dataset.k; tip.classList.remove("show"); renderFin(false); });
+
+function drawDonut(rows){
+  const tot = rows.reduce((s, p) => s + p.amount, 0), C = 2 * Math.PI * 52;
+  const parts = Object.keys(COLORS).map(m => ({m, v: rows.filter(p => p.method === m).reduce((s, p) => s + p.amount, 0)}));
+  let off = 0, circles = "";
+  for (const p of parts){ const len = tot ? p.v / tot * C : 0; circles += `<circle class="seg2" cx="70" cy="70" r="52" stroke="${COLORS[p.m]}" stroke-dasharray="0 ${C}" data-len="${len}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`; off += len; }
+  $("#donut").innerHTML = `<svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="52" fill="none" stroke="#f1ecee" stroke-width="22"/>${circles}<text x="70" y="66" text-anchor="middle" style="font:600 20px Prompt,sans-serif;fill:#3a1d2b">${rows.length}</text><text x="70" y="86" text-anchor="middle" style="font:12px 'IBM Plex Sans Thai';fill:#7b5b69">รายการ</text></svg>
+    <div class="legend">${parts.map(p => `<div><i style="background:${COLORS[p.m]}"></i>${p.m === "โอน/พร้อมเพย์" ? "โอน / พร้อมเพย์" : p.m}<b>${tot ? Math.round(p.v / tot * 100) : 0}%</b></div><div class="meta" style="margin:-6px 0 0 20px">${money(p.v)} บาท</div>`).join("")}</div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll("#donut .seg2").forEach(c => c.setAttribute("stroke-dasharray", `${c.dataset.len} ${C}`))));
+}
+function drawRank(sel, rows, keyFn, n){
+  const m = {}; for (const p of rows){ const k = keyFn(p); m[k] = (m[k] || 0) + p.amount; }
+  const arr = Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n), top = arr[0]?.[1] || 1;
+  $(sel).innerHTML = arr.length ? arr.map(([k, v]) => `<div class="r"><span>${esc(k)}</span><b>${money(v)}</b><div class="track"><div class="fill" data-w="${v / top * 100}"></div></div></div>`).join("") : `<div class="meta">ยังไม่มีข้อมูลในช่วงนี้</div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll(sel + " .fill").forEach(f => f.style.width = f.dataset.w + "%")));
+}
+function selRange(){
+  const k = selKey;
+  if (period === "day") return [k, k];
+  if (period === "week") return [k, addD(k, 6)];
+  if (period === "month"){ const [y, m] = k.split("-").map(Number); const last = new Date(Date.UTC(y, m, 0)).getUTCDate(); return [`${k}-01`, `${k}-${String(last).padStart(2,"0")}`]; }
+  return [`${k}-01-01`, `${k}-12-31`];
+}
+async function rangePayments(){ const [from, to] = selRange(); const r = await api("payments", {from, to}); return r.payments || []; }
+$("#finList").addEventListener("click", async () => {
+  openSheet(`รายการรับเงิน <small>${esc(keyLabel(selKey, period, true))}</small>`, `<div class="shimmer" style="height:60px"></div><div class="shimmer" style="height:60px"></div>`);
+  try {
+    const list = await rangePayments();
+    $("#shBody").innerHTML = list.length ? list.map((p, i) => `<div class="pay${p.voided ? " void" : ""}" style="animation-delay:${Math.min(i,12)*30}ms" data-fp="${p.id}" role="button" tabindex="0"><div class="mi ${MI[p.method]?.[0] || "cash"}">${MI[p.method]?.[1] || "฿"}</div><div><div class="nm">${esc(p.customer_name || p.sender_name || "ลูกค้า")}</div><div class="meta" style="margin:0">${esc(new Date(p.paid_at).toLocaleString("th-TH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))} · ${esc(p.method)}</div></div><div class="amt">${money(p.amount)}<small>${esc(p.staff_name||"")}</small></div></div>`).join("") : `<div class="empty"><b>ไม่มีรายการ</b>ช่วงนี้ยังไม่มีการรับเงิน</div>`;
+    $("#shBody").querySelectorAll("[data-fp]").forEach(el => el.addEventListener("click", () => { const p = list.find(x => x.id === Number(el.dataset.fp)); if (p) openPayment(p); }));
+  } catch(e){ if (e.message !== "auth") $("#shBody").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+});
+$("#finXls").addEventListener("click", async () => {
+  if (!window.XLSX){ toast("กำลังโหลดตัวสร้างไฟล์ ลองอีกครั้ง"); return; }
+  try {
+    const list = await rangePayments();
+    const rows = list.map(p => ({"รายการ":p.id,"วันที่":dkey(p.paid_at),"เวลา":hm(p.paid_at),"ยอดเงิน":Number(p.amount),"วิธีชำระ":p.method,"ลูกค้า":p.customer_name||"","บริการ":p.service||"","ผู้โอน":p.sender_name||"","ธนาคาร":p.bank||"","เลขอ้างอิง":p.slip_ref||"","มีสลิป":p.has_slip?"มี":"","คิว":p.booking_id||"","รับโดย":p.staff_name||"","สถานะ":p.voided?"ยกเลิก: "+(p.void_reason||""):"ปกติ","หมายเหตุ":p.note||""}));
+    const live = list.filter(p => !p.voided);
+    const sum = [{"หัวข้อ":"ช่วงเวลา","ค่า":keyLabel(selKey, period, true)},{"หัวข้อ":"ยอดรวม (บาท)","ค่า":live.reduce((s,p)=>s+Number(p.amount),0)},{"หัวข้อ":"จำนวนรายการ","ค่า":live.length},
+      ...Object.keys(COLORS).map(m => ({"หัวข้อ":m,"ค่า":live.filter(p=>p.method===m).reduce((s,p)=>s+Number(p.amount),0)}))];
+    const wb = XLSX.utils.book_new();
+    const ws1 = XLSX.utils.json_to_sheet(sum); ws1["!cols"] = [{wch:18},{wch:22}];
+    const ws2 = XLSX.utils.json_to_sheet(rows.length ? rows : [{"รายการ":"ไม่มีรายการ"}]);
+    ws2["!cols"] = [{wch:8},{wch:11},{wch:7},{wch:10},{wch:14},{wch:14},{wch:26},{wch:18},{wch:12},{wch:20},{wch:7},{wch:6},{wch:12},{wch:16},{wch:20}];
+    XLSX.utils.book_append_sheet(wb, ws1, "สรุป"); XLSX.utils.book_append_sheet(wb, ws2, "รายการรับเงิน");
+    XLSX.writeFile(wb, `SugarNail_รายได้_${selRange().join("_ถึง_")}.xlsx`);
+  } catch(e){ if (e.message !== "auth") toast("ดาวน์โหลดไม่สำเร็จ: " + e.message); }
+});
+
 /* boot */
 drawDots();
-try { const saved = localStorage.getItem(KEY) || sessionStorage.getItem(KEY); if (saved){ pin = saved; start(""); api("login").then(j => $("#staffName").textContent = j.name).catch(() => {}); } } catch(e){}
+try { const saved = localStorage.getItem(KEY) || sessionStorage.getItem(KEY); if (saved){ pin = saved; start(""); api("login").then(j => { $("#staffName").textContent = j.name; setRole(j.role); }).catch(() => {}); } } catch(e){}
 })();
 </script>
 </body>
