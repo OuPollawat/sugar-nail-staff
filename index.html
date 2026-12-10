@@ -433,6 +433,7 @@ main{max-width:1180px;margin:0 auto;padding:22px 18px calc(110px + var(--safe-b)
 <div class="tip" id="tip"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
 <script>
 (() => {
 const API = "https://nzwasmeyoknguedswbwp.supabase.co/functions/v1/staff-api";
@@ -736,6 +737,37 @@ function chime(){
   } catch(e){}
 }
 
+
+/* ---------- Thai e-slip QR (BOT slip-verify mini QR) ---------- */
+const BANKS = {"002":"ธนาคารกรุงเทพ","004":"ธนาคารกสิกรไทย","006":"ธนาคารกรุงไทย","011":"ธนาคารทหารไทยธนชาต (ttb)","014":"ธนาคารไทยพาณิชย์","017":"ธนาคารซิตี้แบงก์","022":"ธนาคารซีไอเอ็มบี ไทย","024":"ธนาคารยูโอบี","025":"ธนาคารกรุงศรีอยุธยา","030":"ธนาคารออมสิน","031":"ธนาคารเอชเอสบีซี","033":"ธนาคารอาคารสงเคราะห์","034":"ธ.ก.ส.","066":"ธนาคารอิสลามแห่งประเทศไทย","067":"ธนาคารทิสโก้","069":"ธนาคารเกียรตินาคินภัทร","070":"ธนาคารไอซีบีซี (ไทย)","071":"ธนาคารไทยเครดิต","073":"ธนาคารแลนด์ แอนด์ เฮ้าส์","098":"ธนาคาร SME D Bank"};
+function tlv(str){ const o = {}; let i = 0; while (i + 4 <= str.length){ const t = str.slice(i, i+2), l = parseInt(str.slice(i+2, i+4), 10); if (!(l >= 0)) return null; o[t] = str.slice(i+4, i+4+l); i += 4 + l; } return o; }
+function crc16(str){ let c = 0xFFFF; for (let i = 0; i < str.length; i++){ c ^= str.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; } return c.toString(16).toUpperCase().padStart(4, "0"); }
+function parseSlipQR(str){
+  str = String(str || "").trim(); const top = tlv(str); if (!top || !top["00"]) return null;
+  const inner = tlv(top["00"]); if (!inner) return null;
+  const i91 = str.lastIndexOf("91"); let valid = null;
+  if (i91 > 0) valid = crc16(str.slice(0, i91 + 4)) === str.slice(i91 + 4).toUpperCase().padStart(4, "0");
+  if (inner["00"] === "000001" && inner["01"] && inner["02"]) return {kind: "bank", bank: inner["01"], ref: inner["02"], valid};
+  if (inner["00"] === "01" && inner["01"] === "01" && inner["03"]) return {kind: "truemoney", bank: null, ref: inner["03"], valid};
+  return null;
+}
+function loadImg(file){ return new Promise((res, rej) => { const img = new Image(), url = URL.createObjectURL(file); img.onload = () => { res(img); setTimeout(() => URL.revokeObjectURL(url), 1000); }; img.onerror = () => rej(new Error("เปิดรูปไม่ได้")); img.src = url; }); }
+async function scanSlipQR(file){
+  if (!window.jsQR) return null;
+  try {
+    const img = await loadImg(file);
+    for (const max of [1600, 1000, 2400]){
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const g = c.getContext("2d", {willReadFrequently: true}); g.drawImage(img, 0, 0, c.width, c.height);
+      const d = g.getImageData(0, 0, c.width, c.height);
+      const r = jsQR(d.data, c.width, c.height, {inversionAttempts: "attemptBoth"});
+      if (r && r.data){ const p = parseSlipQR(r.data); if (p) return {...p, raw: r.data}; }
+    }
+  } catch(e){}
+  return null;
+}
+
 /* ---------- sections & role ---------- */
 let role = "staff", sec = "queue";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -914,27 +946,43 @@ function openPayForm({booking = null, method = "เงินสด", pick = fals
     const drop = zone.querySelector(".drop");
     drop.outerHTML = `<div class="slipview"><div class="scan" id="pfScan"><img src="${c.dataUrl}" alt="ตัวอย่างสลิป"></div><div><div class="readbox" id="pfRead"><b>กำลังอ่านสลิป…</b><div class="shimmer"></div><div class="shimmer" style="width:70%"></div></div><button type="button" class="slipbtn" id="pfRe" style="margin-top:8px">เปลี่ยนรูป</button></div></div>`;
     $("#pfRe").addEventListener("click", () => { slipB64 = ""; drawDrop(); });
+    const rb = () => $("#pfRead");
+    // 1) QR on the slip: sending bank + transaction ref (exact, offline)
+    const qr = await scanSlipQR(f);
+    if (qr){
+      if (qr.ref) $("#pfRef").value = qr.ref;
+      if (qr.bank && BANKS[qr.bank]) $("#pfBank").value = BANKS[qr.bank];
+      if (qr.kind === "truemoney") $("#pfBank").value = "TrueMoney Wallet";
+      if (rb()) rb().innerHTML = `<b>พบ QR สลิป ✓</b><div>${esc(qr.kind === "truemoney" ? "TrueMoney Wallet" : (BANKS[qr.bank] || "ธนาคารรหัส " + qr.bank))} · เลขอ้างอิง ${esc(qr.ref)}</div><div class="shimmer"></div>`;
+    }
+    // 2) AI reads the printed text (amount, date, names)
     try {
-      const r = await api("read_slip", {image: c.b64, media_type: "image/jpeg"});
+      const r = await api("read_slip", {image: c.b64, media_type: "image/jpeg", qr_bank: qr?.bank || "", qr_ref: qr?.ref || ""});
       const s = r.slip || {};
       $("#pfScan")?.classList.remove("scan");
       const warn = [];
-      if (s.is_slip === false) warn.push("รูปนี้อาจไม่ใช่สลิปโอนเงิน");
-      if (s.amount){ $("#pfAmt").value = s.amount; }
+      if (s.is_slip === false && !qr) warn.push("รูปนี้อาจไม่ใช่สลิปโอนเงิน");
+      if (s.amount) $("#pfAmt").value = s.amount;
       if (s.sender_name) $("#pfSender").value = s.sender_name;
-      if (s.bank) $("#pfBank").value = s.bank;
-      if (s.ref) $("#pfRef").value = s.ref;
-      if (s.date && s.time && /^\d{4}-\d{2}-\d{2}$/.test(s.date) && /^\d{1,2}:\d{2}$/.test(s.time)) {
-        $("#pfAt").value = `${s.date}T${s.time.padStart(5,"0")}`;
-        if (s.date !== bkk(0)) warn.push(`สลิปลงวันที่ ${new Date(s.date + "T00:00").toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"})} ไม่ใช่วันนี้`);
-      }
+      if (s.bank && !$("#pfBank").value) $("#pfBank").value = s.bank;
+      if (s.ref && !$("#pfRef").value) $("#pfRef").value = s.ref;
+      if (s.date && s.time) $("#pfAt").value = `${s.date}T${s.time}`;
+      else if (s.date) $("#pfAt").value = `${s.date}T${(localDT().split("T")[1])}`;
+      if (s.date && s.date !== bkk(0)) warn.push(`สลิปลงวันที่ ${new Date(s.date + "T00:00").toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"})} ไม่ใช่วันนี้`);
       if (!$("#pfName").value && s.sender_name) $("#pfName").value = s.sender_name;
-      const rb = $("#pfRead");
-      rb.className = "readbox " + (warn.length ? "warn" : "ok");
-      rb.innerHTML = s.amount ? `<b>อ่านได้ ${money(s.amount)} บาท</b>${s.receiver_name ? `<div>โอนเข้า: ${esc(s.receiver_name)}</div>` : ""}${warn.map(w => `<div>⚠️ ${esc(w)}</div>`).join("")}<div style="opacity:.75">ตรวจยอดให้ตรงกับสลิปก่อนบันทึก</div>` : `<b>อ่านยอดไม่ได้</b>กรอกยอดเงินเองได้เลย`;
+      if (r.duplicate) warn.unshift(`สลิปนี้บันทึกไปแล้ว (รายการ #${r.duplicate.id} ยอด ${money(r.duplicate.amount)} บาท) ห้ามบันทึกซ้ำ`);
+      const box = rb(); if (!box) return;
+      box.className = "readbox " + (r.duplicate ? "warn" : warn.length ? "warn" : s.amount ? "ok" : "warn");
+      box.innerHTML = (s.amount ? `<b>อ่านได้ ${money(s.amount)} บาท</b>` : `<b>อ่านยอดเงินไม่ได้</b><div>กรอกยอดเงินเองได้เลย</div>`)
+        + (s.sender_name ? `<div>จาก: ${esc(s.sender_name)}${s.bank ? " · " + esc(s.bank) : ""}</div>` : "")
+        + (s.receiver_name ? `<div>เข้า: ${esc(s.receiver_name)}${s.receiver_account ? " · " + esc(s.receiver_account) : ""}</div>` : "")
+        + (s.date_text || s.time ? `<div>เวลาในสลิป: ${esc(s.date_text || "")} ${esc(s.time || "")}</div>` : "")
+        + (qr ? `<div>QR ยืนยันเลขอ้างอิง ✓</div>` : "")
+        + warn.map(w => `<div>⚠️ ${esc(w)}</div>`).join("")
+        + `<div style="opacity:.75;margin-top:4px">ตรวจยอดให้ตรงกับสลิปก่อนกดบันทึก</div>`;
     } catch(err){
       $("#pfScan")?.classList.remove("scan");
-      const rb = $("#pfRead"); if (rb){ rb.className = "readbox warn"; rb.innerHTML = `<b>อ่านสลิปอัตโนมัติไม่ได้</b>กรอกยอดเงินเองได้เลย`; }
+      const box = rb(); if (box){ box.className = "readbox warn"; box.innerHTML = qr ? `<b>ได้เลขอ้างอิงจาก QR แล้ว ✓</b><div>อ่านยอดเงินอัตโนมัติไม่ได้ กรอกยอดเองได้เลย</div>` : `<b>อ่านสลิปอัตโนมัติไม่ได้</b><div>กรอกยอดเงินเองได้เลย</div>`; }
     }
   }
   document.querySelectorAll("#mseg button").forEach(b => b.addEventListener("click", () => setM(b.dataset.m)));
