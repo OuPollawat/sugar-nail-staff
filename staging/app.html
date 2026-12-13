@@ -483,6 +483,28 @@ button.rolecard[aria-pressed=true]::after{content:"✓";position:absolute;top:10
 @media(max-width:900px){.rolegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.member{grid-template-columns:44px minmax(0,1fr)}.member .acts{grid-column:1/-1;justify-content:flex-start}.snav button{padding:0 8px;font-size:13px;gap:4px}.snav button svg{width:18px;height:18px}}
 
+
+/* website management */
+.wtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px}.wtabs .chip{flex:none}
+.wcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:10px}.wcard.off{opacity:.55}.wcard.low{border-color:#f3a3a3}
+.wrow{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.wrow>div:first-child{flex:1 1 260px;display:grid;gap:3px}.wrow small{color:var(--ink2)}
+.wact{display:flex;gap:6px;flex-wrap:wrap}.wprice{display:flex;align-items:center;gap:8px}.wprice b{font-size:18px;color:var(--rose)}.wprice b.promo{color:#d6336c}.wprice s{color:var(--ink2)}
+.wtop{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}.wtop p{color:var(--ink2);flex:1 1 240px}
+.wempty{text-align:center;padding:40px 16px;color:var(--ink2);background:#fff;border-radius:20px;border:1px dashed var(--line)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;background:#fff1d6;color:#8a5a00;vertical-align:middle}.tag.off{background:#eee;color:#666}
+.tag.s-ok{background:#dcf5e6;color:#1d7a46}.tag.s-done{background:#e8e8f6;color:#4a4a8a}.tag.s-cancel{background:#f6e0e0;color:#a33}.tag.s-wait{background:#fff1d6;color:#8a5a00}
+.warn{color:#c0233f}.stars{color:#f5a623;letter-spacing:1px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.tcard{display:grid;justify-items:center;gap:4px;text-align:center}.tcard img,.tcard .av{width:84px;height:84px;border-radius:50%;object-fit:cover}.tcard .av{display:grid;place-items:center;background:#ffe3ee;font-size:32px;color:var(--rose)}
+.wgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.wgal figure{margin:0;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);display:grid}.wgal figure.off{opacity:.45}.wgal img{width:100%;aspect-ratio:4/5;object-fit:cover}.wgal figcaption{padding:6px 10px;font-size:14px;display:grid}.wgal figcaption small{color:var(--ink2)}.wgal .btn{margin:0 8px 8px}
+.gup{display:grid;gap:10px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:560px){.g3{grid-template-columns:1fr}}
+.gup select,.gup input{min-height:46px;border-radius:12px;border:1px solid var(--line);padding:8px 10px;background:#fff;width:100%}
+.wck{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:15px}.wck input{width:22px;height:22px;accent-color:var(--rose)}
+.wset{display:grid;gap:6px}.wset small{color:var(--ink2)}
+.wkpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.kpi{display:grid}.kpi b{font-size:30px;color:var(--rose)}
+.spark{display:flex;align-items:flex-end;gap:4px;height:90px}.spark i{flex:1;background:var(--rose);border-radius:4px 4px 0 0;opacity:.8}
+.bar{display:grid;grid-template-columns:110px 1fr 40px;gap:8px;align-items:center;margin:6px 0}.bar i{height:12px;border-radius:6px;background:var(--rose)}.bar b{text-align:right}
+.vcode{background:linear-gradient(135deg,#ff7aa2,#b8255f);color:#fff;border-radius:20px;padding:18px;display:grid;gap:4px;margin:10px 0}.vcode.bad{background:#999}.vcode b{font-size:28px}
+#navWeb{position:relative}#navWeb .badge{position:absolute;top:2px;right:6px}
 </style>
 </head>
 <body>
@@ -516,6 +538,7 @@ button.rolecard[aria-pressed=true]::after{content:"✓";position:absolute;top:10
     <button data-sec="queue" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>คิว</button>
     <button data-sec="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10.5h19M7 15h3"/></svg>รับเงิน</button>
     <button data-sec="fin" id="navFin" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>บัญชี</button>
+    <button data-sec="web" id="navWeb" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>เว็บไซต์<span class="badge hidden" id="wBadge">0</span></button>
     <button data-sec="team" id="navTeam" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 4.4"/></svg>ทีมงาน</button>
   </nav>
 
@@ -609,10 +632,17 @@ button.rolecard[aria-pressed=true]::after{content:"✓";position:absolute;top:10
       <p class="hint">ช่วงที่เลือก</p>
       <div class="rank" id="rankStaff"></div>
       <div class="fin-actions">
-        <button class="btn" id="finList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>ดูรายการทั้งหมดในช่วงนี้</button>
+        <button class="btn" id="btnRedeem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s4 1 6 1c2 0 6 2 6-1s-4-3-6 1"/></svg>ใช้บัตรของขวัญ</button><button class="btn" id="finList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>ดูรายการทั้งหมดในช่วงนี้</button>
         <button class="btn" id="finXls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Excel ช่วงนี้</button>
       </div>
     </div>
+  </section>
+  <section id="secWeb" class="sec hidden">
+    <div class="hello" style="margin-bottom:10px"><div><h2>เว็บไซต์ Sugar Nail &amp; Sugar Massage</h2><p>เมนูราคา ช่าง รูปผลงาน มัดจำ บัตรของขวัญ รีวิว และสถิติ ใช้ร่วมกันทั้งสองเว็บ</p></div></div>
+    <div class="wtabs" id="webTabs">
+      <button class="chip" data-w="inbox" aria-pressed="true">รอตรวจสลิป</button><button class="chip" data-w="menu" aria-pressed="false">เมนูและราคา</button><button class="chip" data-w="team" aria-pressed="false">ช่าง</button><button class="chip" data-w="gallery" aria-pressed="false">รูปผลงาน</button><button class="chip" data-w="voucher" aria-pressed="false">บัตรของขวัญ</button><button class="chip" data-w="reviews" aria-pressed="false">รีวิว</button><button class="chip" data-w="stats" aria-pressed="false">สถิติ</button><button class="chip hidden" data-w="settings" id="wSetTab" aria-pressed="false">ตั้งค่า</button>
+    </div>
+    <div id="webView"></div>
   </section>
   <section id="secTeam" class="sec hidden">
     <div class="hello" style="margin-bottom:12px"><div><h2>ทีมงาน Sugar Nail</h2><p>สร้างบัญชีและกำหนดตำแหน่งให้ทีมงานแต่ละคน</p></div>
@@ -700,7 +730,7 @@ function start(name, role){
   $("#staffName").textContent = name || "พนักงาน";
   setRole(role); showSec("queue");
   $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
-  load(); clearInterval(timer); timer = setInterval(load, 30000);
+  load(); loadMenuFromDb(); clearInterval(timer); timer = setInterval(load, 30000);
 }
 async function load(){
   try {
@@ -1130,6 +1160,7 @@ function setRole(r){
   role = r || "staff";
   $("#navFin").classList.toggle("hidden", !CAN.finance(role));
   $("#navTeam").classList.toggle("hidden", role !== "owner");
+  $("#navWeb").classList.toggle("hidden", !CAN.finance(role));
   $("#staffRole").textContent = ROLE_TH[role]?.label || "กำลังใช้งาน";
   document.body.classList.add("has-snav");
   if ((!CAN.finance(role) && sec === "fin") || (role !== "owner" && sec === "team")) showSec("queue");
@@ -1145,9 +1176,10 @@ document.querySelectorAll("#snav button").forEach(b => b.addEventListener("click
 function showSec(s){
   if (s === "fin" && !CAN.finance(role)) return;
   if (s === "team" && role !== "owner") return;
+  if (s === "web" && !CAN.finance(role)) return;
   sec = s;
   document.querySelectorAll("#snav button").forEach(b => { if (b.dataset.sec === s) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
-  [["queue","#secQueue"],["pay","#secPay"],["fin","#secFin"],["team","#secTeam"]].forEach(([k, id]) => {
+  [["queue","#secQueue"],["pay","#secPay"],["fin","#secFin"],["team","#secTeam"],["web","#secWeb"]].forEach(([k, id]) => {
     const el = $(id); const on = k === s;
     el.classList.toggle("hidden", !on);
     if (on){ el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; }
@@ -1157,6 +1189,7 @@ function showSec(s){
   if (s === "pay") renderPay(true);
   if (s === "fin") loadFinance();
   if (s === "team") loadTeam();
+  if (s === "web") loadWeb();
 }
 
 function countUp(el, to){
@@ -1169,7 +1202,7 @@ function countUp(el, to){
 }
 
 
-const MENU = [
+let MENU = [
   {n:"ทาสีเจลมือ", p:200, alias:["เจลมือ"]},
   {n:"ทาสีเจลเท้า", p:250, alias:["เจลเท้า"]},
   {n:"ต่อเล็บ PVC+สีเจล", p:499, alias:["ต่อเล็บ PVC + สีเจล","ต่อเล็บ PVC","ต่อเล็บ pvc"]},
@@ -1601,6 +1634,198 @@ $("#finXls").addEventListener("click", async () => {
 /* boot */
 drawDots();
 try { const saved = localStorage.getItem(KEY) || sessionStorage.getItem(KEY); if (saved){ pin = saved; start(""); api("login").then(j => { $("#staffName").textContent = j.name; setRole(j.role); }).catch(() => {}); } } catch(e){}
+
+/* ---------- website & shop management ---------- */
+let web = null, wtab = "inbox";
+const CAT_TH = {nail:"เล็บ", massage:"นวด", package:"แพ็กเกจ", both:"ทั้งสองร้าน"};
+const GAL_CATS = [["gel","เล็บ: สีเจล"],["extension","เล็บ: ต่อเล็บ"],["art","เล็บ: เพ้นท์ลาย"],["bridal","เล็บ: เจ้าสาว"],["room","นวด: ห้องนวด"],["ambience","นวด: บรรยากาศ"],["herbal","นวด: สมุนไพร"]];
+const canWebEdit = () => ["owner","manager"].includes(role);
+async function loadWeb(){
+  $("#webView").innerHTML = `<div class="shimmer" style="height:120px;border-radius:20px"></div>`;
+  try { web = await api("web_data"); renderWeb(); }
+  catch(e){ if (e.message !== "auth") $("#webView").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+function pending(){
+  if (!web) return 0;
+  return web.deposits.filter(d => d.deposit_status === "รอตรวจสลิป").length + web.vouchers.filter(v => v.status === "รอตรวจสลิป").length;
+}
+document.querySelectorAll("#webTabs [data-w]").forEach(b => b.addEventListener("click", () => {
+  wtab = b.dataset.w; document.querySelectorAll("#webTabs [data-w]").forEach(x => x.setAttribute("aria-pressed", x === b)); renderWeb();
+}));
+function renderWeb(){
+  if (!web) return;
+  const n = pending(); $("#wBadge").textContent = n; $("#wBadge").classList.toggle("hidden", !n);
+  $("#wSetTab").classList.toggle("hidden", role !== "owner");
+  const V = $("#webView");
+  if (wtab === "inbox") V.innerHTML = webInbox();
+  if (wtab === "menu") V.innerHTML = webMenu();
+  if (wtab === "team") V.innerHTML = webTeam();
+  if (wtab === "gallery") V.innerHTML = webGallery();
+  if (wtab === "voucher") V.innerHTML = webVouchers();
+  if (wtab === "reviews") V.innerHTML = webReviews();
+  if (wtab === "stats") V.innerHTML = webStats();
+  if (wtab === "settings") V.innerHTML = webSettings();
+}
+const wcard = (inner, cls = "") => `<div class="wcard ${cls}">${inner}</div>`;
+function webInbox(){
+  const dp = web.deposits.filter(d => d.deposit_status === "รอตรวจสลิป"), vo = web.vouchers.filter(v => v.status === "รอตรวจสลิป");
+  if (!dp.length && !vo.length) return `<div class="wempty">ไม่มีสลิปรอตรวจ 🎉<br><small>เมื่อลูกค้าโอนมัดจำหรือซื้อบัตรของขวัญจากเว็บ จะขึ้นที่นี่</small></div>`;
+  return dp.map(d => wcard(`<div class="wrow"><div><b>มัดจำคิว #${d.id} · ${esc(d.nickname)}</b><small>${esc(d.service)} · ${esc(d.booking_date)} ${esc(d.booking_time)} น. · โทร ${esc(d.phone || "-")}</small><small>ต้องโอน ${money(d.deposit_amount)} บาท${d.deposit_ref ? ` · อ้างอิง ${esc(d.deposit_ref)}` : ""}</small></div>
+    <div class="wact"><button class="btn" data-slip="deposit:${d.id}">ดูสลิป</button><button class="btn primary" data-dep="${d.id}:1">ยืนยันได้รับเงิน</button><button class="btn" data-dep="${d.id}:0">สลิปไม่ถูกต้อง</button></div></div>`)).join("")
+   + vo.map(v => wcard(`<div class="wrow"><div><b>บัตรของขวัญ ${esc(v.code)} · ${money(v.amount)} บาท</b><small>ผู้ซื้อ ${esc(v.buyer_name)} โทร ${esc(v.buyer_phone)}${v.recipient_name ? ` · ให้ ${esc(v.recipient_name)}` : ""}</small><small>ยอดที่อ่านจากสลิป: ${v.slip_amount != null ? money(v.slip_amount) + " บาท" : "อ่านไม่ได้"}${v.slip_amount != null && Number(v.slip_amount) !== Number(v.amount) ? ' <b class="warn">ยอดไม่ตรง</b>' : ""}</small></div>
+    <div class="wact"><button class="btn" data-slip="voucher:${v.id}">ดูสลิป</button><button class="btn primary" data-vs="${v.id}:ใช้ได้">ยืนยัน เปิดใช้บัตร</button><button class="btn" data-vs="${v.id}:รอชำระ">สลิปไม่ถูกต้อง</button></div></div>`)).join("");
+}
+function webMenu(){
+  const ed = canWebEdit();
+  const groups = ["nail","massage","package"].map(c => {
+    const rows = web.services.filter(s => s.category === c);
+    return `<div class="h3">${CAT_TH[c]} <small>${rows.filter(s => s.active).length} รายการ</small></div>` + rows.map(s => wcard(`<div class="wrow"><div><b>${esc(s.name)}${s.sample ? ' <span class="tag">ราคาตัวอย่าง</span>' : ""}${s.active ? "" : ' <span class="tag off">ซ่อนอยู่</span>'}</b><small>${esc(s.description)} · ${s.duration_min} นาที${s.bookable ? "" : " · ส่วนเสริม"}</small></div>
+      <div class="wprice">${s.promo_price != null ? `<s>${money(s.price)}</s> <b class="promo">${money(s.promo_price)}</b>` : `<b>${s.price_note === "บวกเพิ่ม" ? "+" : ""}${money(s.price)}</b>`}<small>${s.price_note === "เริ่มต้น" ? "เริ่มต้น" : "บาท"}</small>${ed ? `<button class="btn" data-svc="${s.id}">แก้ไข</button>` : ""}</div></div>`, s.active ? "" : "off")).join("");
+  }).join("");
+  return (ed ? `<div class="wtop"><p>ราคาที่แก้ตรงนี้จะขึ้นบนเว็บไซต์ทั้งสองเว็บ ในบอท LINE และในหน้ารับเงินทันที</p><button class="btn primary" data-svc="new">เพิ่มเมนู</button></div>` : "") + groups;
+}
+function svcForm(s){
+  s = s || {category:"nail", price_note:"", duration_min:60, bookable:true, active:true, sort:100};
+  openSheet(s.id ? "แก้ไขเมนู" : "เพิ่มเมนู", `<form id="svcF">
+    <label class="field"><span>หมวด</span><select name="category">${["nail","massage","package"].map(c => `<option value="${c}"${s.category === c ? " selected" : ""}>${CAT_TH[c]}</option>`).join("")}</select></label>
+    <label class="field"><span>ชื่อเมนู</span><input name="name" value="${esc(s.name || "")}" maxlength="80" required></label>
+    <div class="g2"><label class="field"><span>ราคา (บาท)</span><input name="price" type="number" min="0" inputmode="numeric" value="${s.price ?? ""}" required></label>
+    <label class="field"><span>ราคาโปร (เว้นว่างถ้าไม่มี)</span><input name="promo_price" type="number" min="0" inputmode="numeric" value="${s.promo_price ?? ""}"></label></div>
+    <div class="g2"><label class="field"><span>แบบราคา</span><select name="price_note">${[["","ราคาตายตัว"],["เริ่มต้น","เริ่มต้น"],["บวกเพิ่ม","บวกเพิ่ม (ส่วนเสริม)"]].map(([v,t]) => `<option value="${v}"${(s.price_note||"") === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+    <label class="field"><span>ใช้เวลา (นาที)</span><input name="duration_min" type="number" min="5" max="600" value="${s.duration_min}" required></label></div>
+    <label class="field"><span>คำอธิบายสั้น</span><input name="description" value="${esc(s.description || "")}" maxlength="200"></label>
+    <label class="field"><span>ลำดับการแสดง (เลขน้อยขึ้นก่อน)</span><input name="sort" type="number" value="${s.sort ?? 100}"></label>
+    <label class="wck"><input type="checkbox" name="bookable"${s.bookable ? " checked" : ""}> จองเป็นบริการหลักได้ (ไม่ติ๊ก = ส่วนเสริม)</label>
+    <label class="wck"><input type="checkbox" name="sample"${s.sample ? " checked" : ""}> ยังเป็นราคาตัวอย่าง (เว็บจะขึ้นป้ายบอก)</label>
+    <label class="wck"><input type="checkbox" name="active"${s.active ? " checked" : ""}> แสดงบนเว็บและให้จองได้</label>
+    <button class="btn primary" style="width:100%;margin-top:10px">บันทึก</button></form>`);
+  $("#svcF").onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(e.target), item = Object.fromEntries(f);
+    ["bookable","sample","active"].forEach(k => item[k] = f.has(k)); item.id = s.id;
+    try { await api("svc_save", {item}); closeSheet(); toast("บันทึกเมนูแล้ว"); loadWeb(); loadMenuFromDb(); } catch(err){ toast(err.message); }
+  };
+}
+function webTeam(){
+  const ed = canWebEdit();
+  return (ed ? `<div class="wtop"><p>ช่างที่เปิดใช้งานจะขึ้นบนเว็บ และลูกค้าเลือกช่างได้ตอนจอง</p><button class="btn primary" data-tech="new">เพิ่มช่าง</button></div>` : "")
+    + (web.technicians.length ? `<div class="wgrid">${web.technicians.map(t => `<div class="wcard tcard${t.active ? "" : " off"}">${t.photo ? `<img src="${esc(t.photo)}" alt="">` : `<div class="av">${esc(t.name.slice(0,1))}</div>`}<b>${esc(t.name)}</b><small>${CAT_TH[t.category]} · ${esc(t.specialty || "")}</small>${t.active ? "" : '<span class="tag off">ซ่อนอยู่</span>'}${ed ? `<button class="btn" data-tech="${t.id}">แก้ไข</button>` : ""}</div>`).join("")}</div>` : `<div class="wempty">ยังไม่มีช่างในระบบ</div>`);
+}
+function techForm(t){
+  t = t || {category:"nail", active:true, sort:100};
+  openSheet(t.id ? "แก้ไขข้อมูลช่าง" : "เพิ่มช่าง", `<form id="techF">
+    <label class="field"><span>ชื่อที่แสดงบนเว็บ</span><input name="name" value="${esc(t.name || "")}" maxlength="60" required></label>
+    <label class="field"><span>ประจำร้าน</span><select name="category">${["nail","massage","both"].map(c => `<option value="${c}"${t.category === c ? " selected" : ""}>${CAT_TH[c]}</option>`).join("")}</select></label>
+    <label class="field"><span>ความถนัด</span><input name="specialty" value="${esc(t.specialty || "")}" maxlength="80" placeholder="เช่น เพ้นท์ลายละเอียด ต่อเล็บ"></label>
+    <label class="field"><span>แนะนำตัวสั้น ๆ</span><textarea name="bio" maxlength="300">${esc(t.bio || "")}</textarea></label>
+    <label class="field"><span>รูปโปรไฟล์ (ใช้รูปที่เจ้าตัวยินยอมให้ลงเว็บ)</span><input type="file" name="photo" accept="image/*"></label>
+    <label class="field"><span>ลำดับการแสดง</span><input name="sort" type="number" value="${t.sort ?? 100}"></label>
+    <label class="wck"><input type="checkbox" name="active"${t.active ? " checked" : ""}> แสดงบนเว็บ</label>
+    <button class="btn primary" style="width:100%;margin-top:10px">บันทึก</button></form>`);
+  $("#techF").onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(e.target), item = Object.fromEntries(f); item.active = f.has("active"); item.id = t.id; delete item.photo;
+    const file = f.get("photo"); let photo = null;
+    try { if (file && file.size) photo = (await compress(file, 800)).b64; await api("tech_save", {item, photo}); closeSheet(); toast("บันทึกแล้ว"); loadWeb(); } catch(err){ toast(err.message); }
+  };
+}
+function webGallery(){
+  const ed = canWebEdit();
+  return (ed ? `<form class="wcard gup" id="galF"><b>เพิ่มรูปผลงาน / บรรยากาศ</b><div class="g3"><select name="category">${GAL_CATS.map(([v,t]) => `<option value="${v}">${t}</option>`).join("")}</select><input name="title" maxlength="60" placeholder="ชื่อลาย เช่น ออมเบรชมพูพีช"><input type="file" name="photo" accept="image/*" multiple required></div><small>รูปที่มีหน้าลูกค้า ต้องได้รับอนุญาตก่อนลงเว็บ · เลือกได้หลายรูปพร้อมกัน</small><button class="btn primary">อัปโหลด</button></form>` : "")
+    + (web.gallery.length ? `<div class="wgal">${web.gallery.map(g => `<figure class="${g.active ? "" : "off"}"><img src="${esc(g.photo)}" alt="" loading="lazy"><figcaption>${esc(g.title || "")}<small>${esc((GAL_CATS.find(c => c[0] === g.category) || ["", g.category])[1])}</small></figcaption>${ed ? `<button class="btn" data-gal="${g.id}:${g.active ? 0 : 1}">${g.active ? "ซ่อน" : "แสดง"}</button>` : ""}</figure>`).join("")}</div>` : `<div class="wempty">ยังไม่มีรูป เว็บจะแสดงภาพวาดตัวอย่างไปก่อน</div>`);
+}
+function webVouchers(){
+  const fin = CAN.finance(role);
+  const rows = web.vouchers;
+  const sold = rows.filter(v => ["ใช้ได้","ใช้แล้ว"].includes(v.status));
+  return `<div class="wtop"><p>ขายแล้ว ${sold.length} ใบ รวม ${money(sold.reduce((a, v) => a + Number(v.amount), 0))} บาท · ยังไม่ได้ใช้ ${rows.filter(v => v.status === "ใช้ได้").length} ใบ</p>${fin ? `<button class="btn primary" data-vsell="1">ขายบัตรที่ร้าน</button>` : ""}</div>`
+   + (rows.length ? rows.map(v => wcard(`<div class="wrow"><div><b>${esc(v.code)} · ${money(v.amount)} บาท <span class="tag s-${v.status === "ใช้ได้" ? "ok" : v.status === "ใช้แล้ว" ? "done" : v.status === "ยกเลิก" ? "cancel" : "wait"}">${esc(v.status)}</span></b><small>ผู้ซื้อ ${esc(v.buyer_name)} ${esc(v.buyer_phone)}${v.recipient_name ? ` · ให้ ${esc(v.recipient_name)}` : ""} · หมดอายุ ${esc(v.expires_on || "-")}</small>${v.redeemed_at ? `<small>ใช้เมื่อ ${new Date(v.redeemed_at).toLocaleString("th-TH")} โดย ${esc(v.redeemed_by)}</small>` : ""}</div>
+     <div class="wact">${v.has_slip ? `<button class="btn" data-slip="voucher:${v.id}">สลิป</button>` : ""}${fin && v.status === "รอชำระ" ? `<button class="btn" data-vs="${v.id}:ยกเลิก">ยกเลิก</button>` : ""}</div></div>`)).join("") : `<div class="wempty">ยังไม่มีบัตรของขวัญ</div>`);
+}
+function webReviews(){
+  const ed = canWebEdit(), r = web.reviews;
+  if (!r.length) return `<div class="wempty">ยังไม่มีรีวิว<br><small>ระบบจะส่งลิงก์ให้ดาวทาง LINE หลังลูกค้าใช้บริการเสร็จ (เริ่มเมื่อใส่ที่อยู่เว็บในตั้งค่า)</small></div>`;
+  const avg = r.reduce((a, x) => a + x.rating, 0) / r.length;
+  return `<div class="wtop"><p>เฉลี่ย <b>${avg.toFixed(1)}</b> ดาว จาก ${r.length} รีวิว · รีวิวจะขึ้นเว็บเมื่อกด "แสดงบนเว็บ" เท่านั้น ควรแสดงทั้งรีวิวดีและไม่ดีอย่างเป็นธรรม</p></div>`
+   + r.map(x => wcard(`<div class="wrow"><div><b class="stars">${"★".repeat(x.rating)}${"☆".repeat(5 - x.rating)}</b> <b>${esc(x.customer_name || "")}</b> <small>คิว #${x.booking_id} · ${new Date(x.submitted_at).toLocaleDateString("th-TH")}</small><p>${esc(x.comment || "(ไม่มีความเห็น)")}</p></div>
+     ${ed ? `<div class="wact"><button class="btn${x.approved ? "" : " primary"}" data-rv="${x.id}:${x.approved ? 0 : 1}">${x.approved ? "ซ่อนจากเว็บ" : "แสดงบนเว็บ"}</button></div>` : ""}</div>`, x.rating <= 3 ? "low" : "")).join("");
+}
+function webStats(){
+  const ev = web.events, b = web.bookings30;
+  const sess = s => new Set(ev.filter(e => e.event === "page_view" && (e.detail || "").startsWith(s)).map(e => e.sid)).size;
+  const cnt = (name, s) => ev.filter(e => e.event === name && (!s || (e.detail || "").startsWith(s))).length;
+  const bySrc = {}; b.forEach(x => bySrc[x.source || "LINE"] = (bySrc[x.source || "LINE"] || 0) + 1);
+  const max = Math.max(1, ...Object.values(bySrc));
+  const days = Array.from({length: 14}, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 13 + i); return d.toLocaleDateString("en-CA"); });
+  const perDay = days.map(d => new Set(ev.filter(e => e.event === "page_view" && new Date(e.created_at).toLocaleDateString("en-CA") === d).map(e => e.sid)).size);
+  const pm = Math.max(1, ...perDay);
+  const refs = {}; ev.filter(e => e.event === "page_view").forEach(e => { const r = (e.detail || "").split(":")[1] || "direct"; refs[r] = (refs[r] || 0) + 1; });
+  return `<div class="wkpis">${[["ผู้เข้าชมเว็บเล็บ", sess("nail")],["ผู้เข้าชมเว็บนวด", sess("massage")],["จองจากเว็บ", cnt("book_done")],["กดทัก LINE", cnt("line_click")],["กดโทร", cnt("call_click")],["สั่งบัตรของขวัญ", cnt("voucher_order")]].map(([l, v]) => `<div class="wcard kpi"><b>${v}</b><small>${l}</small></div>`).join("")}</div>
+    <div class="h3">ผู้เข้าชมเว็บ 14 วันล่าสุด</div><div class="wcard"><div class="spark">${perDay.map((v, i) => `<i style="height:${Math.max(4, v / pm * 100)}%" title="${days[i]}: ${v}"></i>`).join("")}</div></div>
+    <div class="h3">คิว 30 วันล่าสุด แยกตามช่องทาง</div><div class="wcard">${Object.entries(bySrc).sort((a, z) => z[1] - a[1]).map(([k, v]) => `<div class="bar"><span>${esc(k)}</span><i style="width:${v / max * 100}%"></i><b>${v}</b></div>`).join("") || "<small>ยังไม่มีข้อมูล</small>"}</div>
+    <div class="h3">มาจากไหน</div><div class="wcard">${Object.entries(refs).sort((a, z) => z[1] - a[1]).slice(0, 8).map(([k, v]) => `<div class="bar"><span>${esc(k)}</span><b>${v}</b></div>`).join("") || "<small>เริ่มเก็บข้อมูลเมื่อเว็บขึ้นจริง</small>"}</div>
+    <p class="hint">นับแบบไม่ระบุตัวตน ไม่ใช้คุกกี้</p>`;
+}
+function webSettings(){
+  const s = web.settings, sh = s.shop || {}, pay = s.payment || {}, dep = s.deposit || {}, cap = s.capacity || {}, pr = s.promo || {}, vo = s.voucher || {};
+  const box = (key, title, body, note = "") => `<form class="wcard wset" data-set="${key}"><b>${title}</b>${note ? `<small>${note}</small>` : ""}${body}<button class="btn primary">บันทึก</button></form>`;
+  const f = (n, l, v, t = "text", extra = "") => `<label class="field"><span>${l}</span><input name="${n}" type="${t}" value="${esc(v ?? "")}" ${extra}></label>`;
+  return box("payment", "พร้อมเพย์ของร้าน", f("promptpay_id", "เบอร์พร้อมเพย์ / เลขผู้เสียภาษี", pay.promptpay_id, "text", 'inputmode="numeric"') + f("account_name", "ชื่อบัญชี (แสดงให้ลูกค้าเห็น)", pay.account_name), "ต้องตั้งก่อน ระบบมัดจำและขายบัตรของขวัญออนไลน์จึงจะเปิด")
+    + box("deposit", "มัดจำคิว", `<label class="wck"><input type="checkbox" name="enabled"${dep.enabled ? " checked" : ""}> เก็บมัดจำเมื่อจองผ่านเว็บ</label><div class="g2">${f("min_price", "เก็บเมื่อยอดตั้งแต่ (บาท)", dep.min_price, "number")}${f("amount", "มัดจำ (บาท)", dep.amount, "number")}</div>`)
+    + box("capacity", "จำนวนที่รับลูกค้าพร้อมกัน", `<div class="g2">${f("nail", "ที่นั่งทำเล็บ", cap.nail, "number", 'min="1" max="20"')}${f("massage", "เตียงนวด", cap.massage, "number", 'min="1" max="20"')}</div>`, "ใช้คำนวณคิวว่างบนเว็บ")
+    + box("promo", "แถบโปรโมชันบนเว็บ", `<label class="wck"><input type="checkbox" name="active"${pr.active ? " checked" : ""}> แสดงแถบโปร</label>${f("text", "ข้อความ", pr.text, "text", 'maxlength="120"')}`)
+    + box("voucher", "บัตรของขวัญ", `<label class="wck"><input type="checkbox" name="enabled"${vo.enabled ? " checked" : ""}> ขายออนไลน์</label>${f("amounts", "มูลค่าที่ขาย (คั่นด้วยจุลภาค)", (vo.amounts || []).join(", "))}${f("valid_days", "ใช้ได้กี่วัน", vo.valid_days, "number")}`)
+    + box("shop", "ข้อมูลร้าน", `${f("name", "ชื่อร้าน", sh.name)}<div class="g2">${f("phone", "เบอร์โทร", sh.phone)}${f("line", "LINE ID", sh.line)}</div><div class="g3">${f("open", "เปิด", sh.open, "time")}${f("last_booking", "รับคิวสุดท้าย", sh.last_booking, "time")}${f("close", "ปิด", sh.close, "time")}</div>${f("site_url", "ที่อยู่เว็บไซต์ (เช่น https://sugarnail.co)", sh.site_url, "url")}`, "ใส่ที่อยู่เว็บเมื่อขึ้นเว็บจริง ระบบจะเริ่มส่งลิงก์ขอรีวิวหลังลูกค้าใช้บริการ");
+}
+$("#webView").addEventListener("submit", async e => {
+  const form = e.target;
+  if (form.id === "galF"){
+    e.preventDefault(); const fd = new FormData(form), files = fd.getAll("photo").filter(x => x.size);
+    let ok = 0; for (const file of files){ try { await api("gallery_add", {photo: (await compress(file, 1400)).b64, category: fd.get("category"), title: fd.get("title")}); ok++; } catch(err){ toast(err.message); } }
+    toast(`อัปโหลด ${ok} รูปแล้ว`); loadWeb(); return;
+  }
+  if (form.dataset.set){
+    e.preventDefault(); const fd = new FormData(form), value = Object.fromEntries(fd);
+    form.querySelectorAll("input[type=checkbox]").forEach(c => value[c.name] = c.checked);
+    if (form.dataset.set === "voucher") value.amounts = String(value.amounts).split(/[ ,]+/).map(Number).filter(Boolean);
+    try { const r = await api("settings_save", {key: form.dataset.set, value}); web.settings[form.dataset.set] = r.value; toast("บันทึกแล้ว"); } catch(err){ toast(err.message); }
+  }
+});
+$("#webView").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  try {
+    if (b.dataset.svc) return svcForm(web.services.find(s => s.id == b.dataset.svc));
+    if (b.dataset.tech) return techForm(web.technicians.find(t => t.id == b.dataset.tech));
+    if (b.dataset.slip){ const [kind, id] = b.dataset.slip.split(":"); const r = await api("web_slip", {kind, id: Number(id)}); openSheet("สลิป", `<img src="${esc(r.url)}" alt="สลิป" style="width:100%;border-radius:16px">`); return; }
+    if (b.dataset.dep){ const [id, ok] = b.dataset.dep.split(":"); b.disabled = true; await api("deposit_set", {id: Number(id), ok: ok === "1"}); toast(ok === "1" ? "ยืนยันมัดจำแล้ว บันทึกเข้าบัญชีรายรับ" : "ตีกลับสลิปแล้ว โทรแจ้งลูกค้าด้วยนะ"); loadWeb(); load(); return; }
+    if (b.dataset.vs){ const [id, status] = b.dataset.vs.split(":"); b.disabled = true; await api("voucher_set", {id: Number(id), status}); toast(status === "ใช้ได้" ? "เปิดใช้บัตรแล้ว บันทึกเข้าบัญชีรายรับ" : "อัปเดตแล้ว"); loadWeb(); return; }
+    if (b.dataset.gal){ const [id, a] = b.dataset.gal.split(":"); await api("gallery_update", {id: Number(id), active: a === "1"}); loadWeb(); return; }
+    if (b.dataset.rv){ const [id, a] = b.dataset.rv.split(":"); await api("review_set", {id: Number(id), approved: a === "1"}); loadWeb(); return; }
+    if (b.dataset.vsell) return sellVoucher();
+  } catch(err){ b.disabled = false; toast(err.message); }
+});
+function sellVoucher(){
+  openSheet("ขายบัตรของขวัญที่ร้าน", `<form id="vsF"><div class="g2"><label class="field"><span>มูลค่า (บาท)</span><input name="amount" type="number" min="100" max="10000" value="500" required></label>
+    <label class="field"><span>รับเงินแบบ</span><select name="method"><option>เงินสด</option><option>โอน/พร้อมเพย์</option><option>บัตร</option></select></label></div>
+    <label class="field"><span>ชื่อผู้ซื้อ</span><input name="buyer_name" required maxlength="60"></label><label class="field"><span>เบอร์โทรผู้ซื้อ</span><input name="buyer_phone" inputmode="tel"></label>
+    <label class="field"><span>มอบให้</span><input name="recipient_name" maxlength="60"></label><button class="btn primary" style="width:100%">สร้างบัตรและบันทึกรายรับ</button></form>`);
+  $("#vsF").onsubmit = async e => { e.preventDefault(); try { const r = await api("voucher_sell", Object.fromEntries(new FormData(e.target)));
+    $("#shBody").innerHTML = `<div class="vcode"><small>รหัสบัตร</small><b>${esc(r.voucher.code)}</b><span>${money(r.voucher.amount)} บาท · ใช้ได้ถึง ${esc(r.voucher.expires_on)}</span></div><p class="hint">เขียนรหัสนี้ลงบัตรของขวัญให้ลูกค้า</p>`; loadWeb(); } catch(err){ toast(err.message); } };
+}
+function redeemVoucher(){
+  openSheet("ใช้บัตรของขวัญ", `<form id="vrF"><label class="field"><span>รหัสบัตร</span><input name="code" placeholder="SG-XXXX-XXXX" autocapitalize="characters" required></label><button class="btn primary" style="width:100%">ตรวจบัตร</button></form><div id="vrOut"></div>`);
+  $("#vrF").onsubmit = async e => { e.preventDefault(); const code = e.target.code.value.trim();
+    try { const r = await api("voucher_redeem", {code}); const v = r.voucher, ok = v.status === "ใช้ได้";
+      $("#vrOut").innerHTML = `<div class="vcode${ok ? "" : " bad"}"><small>${esc(v.code)}</small><b>${money(v.amount)} บาท</b><span>สถานะ ${esc(v.status)} · หมดอายุ ${esc(v.expires_on || "-")}${v.recipient_name ? ` · ของคุณ${esc(v.recipient_name)}` : ""}</span></div>${ok ? `<button class="btn primary" id="vrGo" style="width:100%">ใช้บัตรนี้ (ทำเครื่องหมายว่าใช้แล้ว)</button><p class="hint">ยอดนี้ไม่นับเป็นรายรับซ้ำ เพราะนับไปแล้วตอนขายบัตร ถ้าค่าบริการเกินมูลค่าบัตร ให้บันทึกรับเงินเฉพาะส่วนต่าง</p>` : ""}`;
+      if (ok) $("#vrGo").onclick = async () => { try { await api("voucher_redeem", {code, confirm: true}); closeSheet(); toast(`ใช้บัตร ${money(v.amount)} บาทแล้ว`); } catch(err){ toast(err.message); } };
+    } catch(err){ $("#vrOut").innerHTML = `<div class="err">${esc(err.message)}</div>`; } };
+}
+$("#btnRedeem").addEventListener("click", redeemVoucher);
+async function loadMenuFromDb(){
+  try { const r = await api("services"); if (!r.services?.length) return;
+    const old = MENU;
+    MENU = r.services.map(s => { const o = old.find(m => m.n.replace(/\s/g, "") === s.name.replace(/\s/g, "")); return {n: s.name, p: Number(s.promo_price ?? s.price), per: /เพ้นท์|อะไหล่/.test(s.name), alias: [...(o?.alias || []), ...(o ? [o.n] : [])], cat: s.category}; });
+  } catch(e){}
+}
+
 })();
 </script>
 </body>
